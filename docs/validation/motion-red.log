@@ -1,0 +1,119 @@
+test_destroy_hovered_widget_cancels_its_transition (tests.test_motion.MotionGuiTests.test_destroy_hovered_widget_cancels_its_transition) ... ERROR
+test_disable_and_hidden_destroy_cleanup (tests.test_motion.MotionGuiTests.test_disable_and_hidden_destroy_cleanup) ... ERROR
+test_disabled_button_keyboard_and_no_business_delay (tests.test_motion.MotionGuiTests.test_disabled_button_keyboard_and_no_business_delay) ... ERROR
+test_rapid_navigation_last_page_and_idle (tests.test_motion.MotionGuiTests.test_rapid_navigation_last_page_and_idle) ... ERROR
+test_reverse_form_and_focus_return_releases_space (tests.test_motion.MotionGuiTests.test_reverse_form_and_focus_return_releases_space) ... FAIL
+test_theme_change_during_hover_and_page_has_only_new_colors (tests.test_motion.MotionGuiTests.test_theme_change_during_hover_and_page_has_only_new_colors) ... ERROR
+test_windows_preference_and_status_error_readability (tests.test_motion.MotionGuiTests.test_windows_preference_and_status_error_readability) ... ERROR
+test_cancel_does_not_finish_and_disabled_is_immediate (tests.test_motion.MotionSchedulerTests.test_cancel_does_not_finish_and_disabled_is_immediate) ... FAIL
+test_elapsed_time_finishes_exactly_and_leaves_no_timer (tests.test_motion.MotionSchedulerTests.test_elapsed_time_finishes_exactly_and_leaves_no_timer) ... FAIL
+test_finish_all_settles_and_cancels (tests.test_motion.MotionSchedulerTests.test_finish_all_settles_and_cancels) ... FAIL
+test_replacement_never_runs_stale_finish (tests.test_motion.MotionSchedulerTests.test_replacement_never_runs_stale_finish) ... FAIL
+
+======================================================================
+ERROR: test_destroy_hovered_widget_cancels_its_transition (tests.test_motion.MotionGuiTests.test_destroy_hovered_widget_cancels_its_transition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 207, in test_destroy_hovered_widget_cancels_its_transition
+    self.assertGreater(self.app._motion.active_count, 0)
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\tkinter\__init__.py", line 2433, in __getattr__
+    return getattr(self.tk, attr)
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: '_tkinter.tkapp' object has no attribute '_motion'
+
+======================================================================
+ERROR: test_disable_and_hidden_destroy_cleanup (tests.test_motion.MotionGuiTests.test_disable_and_hidden_destroy_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 177, in test_disable_and_hidden_destroy_cleanup
+    self.assertEqual(self.app._motion.active_count, 0)
+                     ^^^^^^^^^^^^^^^^
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\tkinter\__init__.py", line 2433, in __getattr__
+    return getattr(self.tk, attr)
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: '_tkinter.tkapp' object has no attribute '_motion'
+
+======================================================================
+ERROR: test_disabled_button_keyboard_and_no_business_delay (tests.test_motion.MotionGuiTests.test_disabled_button_keyboard_and_no_business_delay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 162, in test_disabled_button_keyboard_and_no_business_delay
+    self.assertEqual(button._display_color, button.cget("fg_color"))
+                     ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CTkButton' object has no attribute '_display_color'
+
+======================================================================
+ERROR: test_rapid_navigation_last_page_and_idle (tests.test_motion.MotionGuiTests.test_rapid_navigation_last_page_and_idle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 116, in test_rapid_navigation_last_page_and_idle
+    self.assertEqual(self.app._pages["settings"].place_info()["x"], "0")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'x'
+
+======================================================================
+ERROR: test_theme_change_during_hover_and_page_has_only_new_colors (tests.test_motion.MotionGuiTests.test_theme_change_during_hover_and_page_has_only_new_colors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 148, in test_theme_change_during_hover_and_page_has_only_new_colors
+    self.assertEqual(button._display_color, self.app._style.accent_hover)
+                     ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CTkButton' object has no attribute '_display_color'
+
+======================================================================
+ERROR: test_windows_preference_and_status_error_readability (tests.test_motion.MotionGuiTests.test_windows_preference_and_status_error_readability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 196, in test_windows_preference_and_status_error_readability
+    self.assertEqual(self.app._motion.active_count, 0)
+                     ^^^^^^^^^^^^^^^^
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\tkinter\__init__.py", line 2433, in __getattr__
+    return getattr(self.tk, attr)
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: '_tkinter.tkapp' object has no attribute '_motion'
+
+======================================================================
+FAIL: test_reverse_form_and_focus_return_releases_space (tests.test_motion.MotionGuiTests.test_reverse_form_and_focus_return_releases_space)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 136, in test_reverse_form_and_focus_return_releases_space
+    self.assertIs(self.app.focus_get(), self.app._startup_add_toggle)
+AssertionError: <tkinter.Label object .!ctkframe.!ctkframe2.!ctkframe2.!ctkframe.!ctkframe.!ctkbutton3.!label> is not <customtkinter.windows.widgets.ctk_button.CTkButton object .!ctkframe.!ctkframe2.!ctkframe2.!ctkframe.!ctkframe.!ctkbutton3>
+
+======================================================================
+FAIL: test_cancel_does_not_finish_and_disabled_is_immediate (tests.test_motion.MotionSchedulerTests.test_cancel_does_not_finish_and_disabled_is_immediate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 43, in setUp
+    self.assertIsNotNone(MotionScheduler, "finite motion scheduler is missing")
+AssertionError: unexpectedly None : finite motion scheduler is missing
+
+======================================================================
+FAIL: test_elapsed_time_finishes_exactly_and_leaves_no_timer (tests.test_motion.MotionSchedulerTests.test_elapsed_time_finishes_exactly_and_leaves_no_timer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 43, in setUp
+    self.assertIsNotNone(MotionScheduler, "finite motion scheduler is missing")
+AssertionError: unexpectedly None : finite motion scheduler is missing
+
+======================================================================
+FAIL: test_finish_all_settles_and_cancels (tests.test_motion.MotionSchedulerTests.test_finish_all_settles_and_cancels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 43, in setUp
+    self.assertIsNotNone(MotionScheduler, "finite motion scheduler is missing")
+AssertionError: unexpectedly None : finite motion scheduler is missing
+
+======================================================================
+FAIL: test_replacement_never_runs_stale_finish (tests.test_motion.MotionSchedulerTests.test_replacement_never_runs_stale_finish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 43, in setUp
+    self.assertIsNotNone(MotionScheduler, "finite motion scheduler is missing")
+AssertionError: unexpectedly None : finite motion scheduler is missing
+
+----------------------------------------------------------------------
+Ran 11 tests in 24.234s
+
+FAILED (failures=5, errors=6)

@@ -1,0 +1,34 @@
+test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) ...
+  test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='power') ... FAIL
+  test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='startup') ... FAIL
+  test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='settings') ... FAIL
+test_runtime_scaling_preserves_settled_and_in_flight_positions (tests.test_motion.MotionGuiTests.test_runtime_scaling_preserves_settled_and_in_flight_positions) ... ok
+
+======================================================================
+FAIL: test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='power')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 327, in test_scaled_navigation_and_page_entry_use_logical_coordinates
+    self.assertEqual(self.app._nav_indicator.winfo_y(), round(35 * scale))
+AssertionError: 53 != 52
+
+======================================================================
+FAIL: test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='startup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 327, in test_scaled_navigation_and_page_entry_use_logical_coordinates
+    self.assertEqual(self.app._nav_indicator.winfo_y(), round(35 * scale))
+AssertionError: 53 != 52
+
+======================================================================
+FAIL: test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='settings')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 327, in test_scaled_navigation_and_page_entry_use_logical_coordinates
+    self.assertEqual(self.app._nav_indicator.winfo_y(), round(35 * scale))
+AssertionError: 53 != 52
+
+----------------------------------------------------------------------
+Ran 2 tests in 29.574s
+
+FAILED (failures=3)

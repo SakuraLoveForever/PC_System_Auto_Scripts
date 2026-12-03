@@ -1,0 +1,41 @@
+test_destroy_hovered_widget_cancels_its_transition (tests.test_motion.MotionGuiTests.test_destroy_hovered_widget_cancels_its_transition) ... ok
+test_disable_and_hidden_destroy_cleanup (tests.test_motion.MotionGuiTests.test_disable_and_hidden_destroy_cleanup) ... ok
+test_disabled_button_keyboard_and_no_business_delay (tests.test_motion.MotionGuiTests.test_disabled_button_keyboard_and_no_business_delay) ... ok
+test_focus_border_survives_hover_and_theme_change (tests.test_motion.MotionGuiTests.test_focus_border_survives_hover_and_theme_change) ... ok
+test_leaving_startup_settles_hidden_form (tests.test_motion.MotionGuiTests.test_leaving_startup_settles_hidden_form) ... ok
+test_minimum_size_animated_pages_and_form_fit_after_settling (tests.test_motion.MotionGuiTests.test_minimum_size_animated_pages_and_form_fit_after_settling) ... ok
+test_page_hidden_button_settles_without_pending_work (tests.test_motion.MotionGuiTests.test_page_hidden_button_settles_without_pending_work) ... ok
+test_pointer_press_theme_change_and_space_keep_command_immediate (tests.test_motion.MotionGuiTests.test_pointer_press_theme_change_and_space_keep_command_immediate) ... ok
+test_rapid_navigation_last_page_and_idle (tests.test_motion.MotionGuiTests.test_rapid_navigation_last_page_and_idle) ... ok
+test_reverse_form_and_focus_return_releases_space (tests.test_motion.MotionGuiTests.test_reverse_form_and_focus_return_releases_space) ... ok
+test_theme_change_during_hover_and_page_has_only_new_colors (tests.test_motion.MotionGuiTests.test_theme_change_during_hover_and_page_has_only_new_colors) ... ok
+test_windows_preference_and_status_error_readability (tests.test_motion.MotionGuiTests.test_windows_preference_and_status_error_readability) ... ok
+test_cancel_does_not_finish_and_disabled_is_immediate (tests.test_motion.MotionSchedulerTests.test_cancel_does_not_finish_and_disabled_is_immediate) ... ok
+test_elapsed_time_finishes_exactly_and_leaves_no_timer (tests.test_motion.MotionSchedulerTests.test_elapsed_time_finishes_exactly_and_leaves_no_timer) ... ok
+test_finish_all_settles_and_cancels (tests.test_motion.MotionSchedulerTests.test_finish_all_settles_and_cancels) ... ok
+test_replacement_never_runs_stale_finish (tests.test_motion.MotionSchedulerTests.test_replacement_never_runs_stale_finish) ... ok
+test_bad_column_widths_fall_back (tests.test_config.ConfigTestCase.test_bad_column_widths_fall_back) ... ok
+test_broken_config_does_not_raise (tests.test_config.ConfigTestCase.test_broken_config_does_not_raise) ... ok
+test_corrupt_json_is_quarantined_and_recovered (tests.test_config.ConfigTestCase.test_corrupt_json_is_quarantined_and_recovered) ... ok
+test_first_run_defaults_to_monitoring_disabled (tests.test_config.ConfigTestCase.test_first_run_defaults_to_monitoring_disabled) ... ok
+test_guid_validation (tests.test_config.ConfigTestCase.test_guid_validation) ... ok
+test_interrupted_save_keeps_previous_config_readable (tests.test_config.ConfigTestCase.test_interrupted_save_keeps_previous_config_readable) ... ok
+test_legacy_appearance_settings_migrate_to_chinese_system (tests.test_config.ConfigTestCase.test_legacy_appearance_settings_migrate_to_chinese_system) ... ok
+test_manual_launch_shows_window_but_startup_can_use_tray (tests.test_config.ConfigTestCase.test_manual_launch_shows_window_but_startup_can_use_tray) ... ok
+test_motion_preference_is_default_on_normalized_and_persisted (tests.test_config.ConfigTestCase.test_motion_preference_is_default_on_normalized_and_persisted) ... ok
+test_save_is_atomic_and_leaves_no_temp_file (tests.test_config.ConfigTestCase.test_save_is_atomic_and_leaves_no_temp_file) ... ok
+test_save_reports_serialization_error (tests.test_config.ConfigTestCase.test_save_reports_serialization_error) ... ok
+test_saved_monitor_disabled_is_respected (tests.test_config.ConfigTestCase.test_saved_monitor_disabled_is_respected) ... ok
+test_saved_monitor_enabled_is_respected (tests.test_config.ConfigTestCase.test_saved_monitor_enabled_is_respected) ... ok
+test_string_and_negative_interval_are_rejected (tests.test_config.ConfigTestCase.test_string_and_negative_interval_are_rejected) ... ok
+test_string_booleans_are_coerced (tests.test_config.ConfigTestCase.test_string_booleans_are_coerced) ... ok
+test_top_level_array_falls_back_to_defaults (tests.test_config.ConfigTestCase.test_top_level_array_falls_back_to_defaults) ... ok
+test_top_level_null_falls_back_to_defaults (tests.test_config.ConfigTestCase.test_top_level_null_falls_back_to_defaults) ... ok
+test_unwritable_target_reports_error (tests.test_config.ConfigTestCase.test_unwritable_target_reports_error) ... config save failed: [WinError 183] ���ļ��Ѵ���ʱ���޷��������ļ���: 'C:\\Users\\10524\\AppData\\Local\\Temp\\tmpbeuv1ro4\\blocker'
+ok
+test_valid_interval_is_kept (tests.test_config.ConfigTestCase.test_valid_interval_is_kept) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 31.976s
+
+OK

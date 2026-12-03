@@ -1,0 +1,33 @@
+test_motion_preference_is_default_on_normalized_and_persisted (tests.test_config.ConfigTestCase.test_motion_preference_is_default_on_normalized_and_persisted) ... ERROR
+test_windows_preference_and_status_error_readability (tests.test_motion.MotionGuiTests.test_windows_preference_and_status_error_readability) ... FAIL
+test_leaving_startup_settles_hidden_form (tests.test_motion.MotionGuiTests.test_leaving_startup_settles_hidden_form) ... FAIL
+
+======================================================================
+ERROR: test_motion_preference_is_default_on_normalized_and_persisted (tests.test_config.ConfigTestCase.test_motion_preference_is_default_on_normalized_and_persisted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_config.py", line 50, in test_motion_preference_is_default_on_normalized_and_persisted
+    self.assertEqual(self.main.load_config()["ui_motion"], "on")
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'ui_motion'
+
+======================================================================
+FAIL: test_windows_preference_and_status_error_readability (tests.test_motion.MotionGuiTests.test_windows_preference_and_status_error_readability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 198, in test_windows_preference_and_status_error_readability
+    self.assertGreater(self.app._motion.active_count, 0)
+AssertionError: 0 not greater than 0
+
+======================================================================
+FAIL: test_leaving_startup_settles_hidden_form (tests.test_motion.MotionGuiTests.test_leaving_startup_settles_hidden_form)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 271, in test_leaving_startup_settles_hidden_form
+    self.assertIn("form", self.app._motion.active_keys)
+AssertionError: 'form' not found in ()
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.735s
+
+FAILED (failures=2, errors=1)

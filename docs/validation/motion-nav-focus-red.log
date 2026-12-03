@@ -1,0 +1,17 @@
+test_navigation_keyboard_selection_keeps_focus_ring (tests.test_motion.MotionGuiTests.test_navigation_keyboard_selection_keeps_focus_ring) ... FAIL
+
+======================================================================
+FAIL: test_navigation_keyboard_selection_keeps_focus_ring (tests.test_motion.MotionGuiTests.test_navigation_keyboard_selection_keeps_focus_ring)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 302, in test_navigation_keyboard_selection_keeps_focus_ring
+    self.assertEqual(button.cget("border_color"), self.app._style.accent)
+AssertionError: '#536783' != '#81AEF7'
+- #536783
++ #81AEF7
+
+
+----------------------------------------------------------------------
+Ran 1 test in 3.859s
+
+FAILED (failures=1)

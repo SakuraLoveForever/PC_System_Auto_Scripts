@@ -1,0 +1,233 @@
+test_directory_build_keeps_executable_path_and_user_config (tests.test_build.BuildTests.test_directory_build_keeps_executable_path_and_user_config) ... ok
+test_bad_column_widths_fall_back (tests.test_config.ConfigTestCase.test_bad_column_widths_fall_back) ... ok
+test_broken_config_does_not_raise (tests.test_config.ConfigTestCase.test_broken_config_does_not_raise) ... ok
+test_corrupt_json_is_quarantined_and_recovered (tests.test_config.ConfigTestCase.test_corrupt_json_is_quarantined_and_recovered) ... ok
+test_first_run_defaults_to_monitoring_disabled (tests.test_config.ConfigTestCase.test_first_run_defaults_to_monitoring_disabled) ... ok
+test_guid_validation (tests.test_config.ConfigTestCase.test_guid_validation) ... ok
+test_interrupted_save_keeps_previous_config_readable (tests.test_config.ConfigTestCase.test_interrupted_save_keeps_previous_config_readable) ... ok
+test_legacy_appearance_settings_migrate_to_chinese_system (tests.test_config.ConfigTestCase.test_legacy_appearance_settings_migrate_to_chinese_system) ... ok
+test_manual_launch_shows_window_but_startup_can_use_tray (tests.test_config.ConfigTestCase.test_manual_launch_shows_window_but_startup_can_use_tray) ... ok
+test_motion_preference_is_default_on_normalized_and_persisted (tests.test_config.ConfigTestCase.test_motion_preference_is_default_on_normalized_and_persisted) ... ok
+test_save_is_atomic_and_leaves_no_temp_file (tests.test_config.ConfigTestCase.test_save_is_atomic_and_leaves_no_temp_file) ... ok
+test_save_reports_serialization_error (tests.test_config.ConfigTestCase.test_save_reports_serialization_error) ... ok
+test_saved_monitor_disabled_is_respected (tests.test_config.ConfigTestCase.test_saved_monitor_disabled_is_respected) ... ok
+test_saved_monitor_enabled_is_respected (tests.test_config.ConfigTestCase.test_saved_monitor_enabled_is_respected) ... ok
+test_string_and_negative_interval_are_rejected (tests.test_config.ConfigTestCase.test_string_and_negative_interval_are_rejected) ... ok
+test_string_booleans_are_coerced (tests.test_config.ConfigTestCase.test_string_booleans_are_coerced) ... ok
+test_top_level_array_falls_back_to_defaults (tests.test_config.ConfigTestCase.test_top_level_array_falls_back_to_defaults) ... ok
+test_top_level_null_falls_back_to_defaults (tests.test_config.ConfigTestCase.test_top_level_null_falls_back_to_defaults) ... ok
+test_unwritable_target_reports_error (tests.test_config.ConfigTestCase.test_unwritable_target_reports_error) ... config save failed: [WinError 183] ���ļ��Ѵ���ʱ���޷��������ļ���: 'C:\\Users\\10524\\AppData\\Local\\Temp\\tmpeze_3cs3\\blocker'
+ok
+test_valid_interval_is_kept (tests.test_config.ConfigTestCase.test_valid_interval_is_kept) ... ok
+test_add_form_only_uses_table_space_when_expanded (tests.test_gui_regressions.GuiRegressionTestCase.test_add_form_only_uses_table_space_when_expanded) ... ok
+test_added_item_follows_current_sort_and_filter (tests.test_gui_regressions.GuiRegressionTestCase.test_added_item_follows_current_sort_and_filter) ... ok
+test_chinese_only_and_theme_picker_present (tests.test_gui_regressions.GuiRegressionTestCase.test_chinese_only_and_theme_picker_present) ... ok
+test_clicking_name_header_reverses_visible_rows (tests.test_gui_regressions.GuiRegressionTestCase.test_clicking_name_header_reverses_visible_rows) ... ok
+test_confirmed_removal_deletes_only_that_item (tests.test_gui_regressions.GuiRegressionTestCase.test_confirmed_removal_deletes_only_that_item) ... ok
+test_creation_only_happens_on_explicit_action (tests.test_gui_regressions.GuiRegressionTestCase.test_creation_only_happens_on_explicit_action) ... ok
+test_dropdown_maps_labels_to_guids (tests.test_gui_regressions.GuiRegressionTestCase.test_dropdown_maps_labels_to_guids) ... ok
+test_failed_backup_leaves_entry_and_explains_why (tests.test_gui_regressions.GuiRegressionTestCase.test_failed_backup_leaves_entry_and_explains_why) ... ok
+test_filter_hides_items_from_other_sources (tests.test_gui_regressions.GuiRegressionTestCase.test_filter_hides_items_from_other_sources) ... ok
+test_late_background_results_do_not_raise (tests.test_gui_regressions.GuiRegressionTestCase.test_late_background_results_do_not_raise) ... ok
+test_long_status_fits_in_the_tab_row_and_offers_details (tests.test_gui_regressions.GuiRegressionTestCase.test_long_status_fits_in_the_tab_row_and_offers_details) ... ok
+test_main_window_is_small_with_one_row_of_tabs (tests.test_gui_regressions.GuiRegressionTestCase.test_main_window_is_small_with_one_row_of_tabs) ... ok
+test_missing_target_is_surfaced_not_silently_replaced (tests.test_gui_regressions.GuiRegressionTestCase.test_missing_target_is_surfaced_not_silently_replaced) ... ok
+test_monitor_switch_follows_real_state (tests.test_gui_regressions.GuiRegressionTestCase.test_monitor_switch_follows_real_state) ... ok
+test_overwrite_prompt_can_be_declined (tests.test_gui_regressions.GuiRegressionTestCase.test_overwrite_prompt_can_be_declined) ... ok
+test_overwriting_does_not_add_a_duplicate_row (tests.test_gui_regressions.GuiRegressionTestCase.test_overwriting_does_not_add_a_duplicate_row) ... ok
+test_page_controls_fit_at_minimum_window_size (tests.test_gui_regressions.GuiRegressionTestCase.test_page_controls_fit_at_minimum_window_size) ... ok
+test_quitting_does_not_rewrite_the_preference (tests.test_gui_regressions.GuiRegressionTestCase.test_quitting_does_not_rewrite_the_preference) ... ok
+test_rapid_monitor_toggling_leaves_one_worker (tests.test_gui_regressions.GuiRegressionTestCase.test_rapid_monitor_toggling_leaves_one_worker) ... ok
+test_refresh_never_modifies_system (tests.test_gui_regressions.GuiRegressionTestCase.test_refresh_never_modifies_system) ... ok
+test_removal_asks_for_confirmation_with_details (tests.test_gui_regressions.GuiRegressionTestCase.test_removal_asks_for_confirmation_with_details) ... ok
+test_repeated_check_clicks_share_one_operation (tests.test_gui_regressions.GuiRegressionTestCase.test_repeated_check_clicks_share_one_operation) ... ok
+test_same_named_plans_get_distinct_labels (tests.test_gui_regressions.GuiRegressionTestCase.test_same_named_plans_get_distinct_labels) ... ok
+test_selected_row_actions_point_to_the_exact_entry (tests.test_gui_regressions.GuiRegressionTestCase.test_selected_row_actions_point_to_the_exact_entry) ... ok
+test_selecting_a_plan_binds_its_guid (tests.test_gui_regressions.GuiRegressionTestCase.test_selecting_a_plan_binds_its_guid) ... ok
+test_startup_source_popup_stays_compact_after_refresh (tests.test_gui_regressions.GuiRegressionTestCase.test_startup_source_popup_stays_compact_after_refresh) ... ok
+test_stopping_the_monitor_persists_the_preference (tests.test_gui_regressions.GuiRegressionTestCase.test_stopping_the_monitor_persists_the_preference) ... ok
+test_tab_round_trip_preserves_window_filter_and_selection (tests.test_gui_regressions.GuiRegressionTestCase.test_tab_round_trip_preserves_window_filter_and_selection) ... ok
+test_unknown_source_is_refused (tests.test_gui_regressions.GuiRegressionTestCase.test_unknown_source_is_refused) ... ok
+test_destroy_hovered_widget_cancels_its_transition (tests.test_motion.MotionGuiTests.test_destroy_hovered_widget_cancels_its_transition) ... ok
+test_disable_and_hidden_destroy_cleanup (tests.test_motion.MotionGuiTests.test_disable_and_hidden_destroy_cleanup) ... ok
+test_disabled_button_keyboard_and_no_business_delay (tests.test_motion.MotionGuiTests.test_disabled_button_keyboard_and_no_business_delay) ... ok
+test_focus_border_survives_hover_and_theme_change (tests.test_motion.MotionGuiTests.test_focus_border_survives_hover_and_theme_change) ... ok
+test_leaving_startup_settles_hidden_form (tests.test_motion.MotionGuiTests.test_leaving_startup_settles_hidden_form) ... ok
+test_minimum_size_animated_pages_and_form_fit_after_settling (tests.test_motion.MotionGuiTests.test_minimum_size_animated_pages_and_form_fit_after_settling) ... ok
+test_navigation_keyboard_selection_keeps_focus_ring (tests.test_motion.MotionGuiTests.test_navigation_keyboard_selection_keeps_focus_ring) ... ok
+test_page_hidden_button_settles_without_pending_work (tests.test_motion.MotionGuiTests.test_page_hidden_button_settles_without_pending_work) ... ok
+test_pointer_press_theme_change_and_space_keep_command_immediate (tests.test_motion.MotionGuiTests.test_pointer_press_theme_change_and_space_keep_command_immediate) ... ok
+test_rapid_navigation_last_page_and_idle (tests.test_motion.MotionGuiTests.test_rapid_navigation_last_page_and_idle) ... ok
+test_reverse_form_and_focus_return_releases_space (tests.test_motion.MotionGuiTests.test_reverse_form_and_focus_return_releases_space) ... ok
+test_theme_change_during_hover_and_page_has_only_new_colors (tests.test_motion.MotionGuiTests.test_theme_change_during_hover_and_page_has_only_new_colors) ... ok
+test_windows_preference_and_status_error_readability (tests.test_motion.MotionGuiTests.test_windows_preference_and_status_error_readability) ... ok
+test_cancel_does_not_finish_and_disabled_is_immediate (tests.test_motion.MotionSchedulerTests.test_cancel_does_not_finish_and_disabled_is_immediate) ... ok
+test_elapsed_time_finishes_exactly_and_leaves_no_timer (tests.test_motion.MotionSchedulerTests.test_elapsed_time_finishes_exactly_and_leaves_no_timer) ... ok
+test_finish_all_settles_and_cancels (tests.test_motion.MotionSchedulerTests.test_finish_all_settles_and_cancels) ... ok
+test_replacement_never_runs_stale_finish (tests.test_motion.MotionSchedulerTests.test_replacement_never_runs_stale_finish) ... ok
+test_all_targets_unusable_is_reported_as_failure (tests.test_power_manager.MonitorThreadTestCase.test_all_targets_unusable_is_reported_as_failure) ... ok
+test_auto_mode_switches_to_high_performance (tests.test_power_manager.MonitorThreadTestCase.test_auto_mode_switches_to_high_performance) ... ok
+test_blocked_target_falls_back_instead_of_failing (tests.test_power_manager.MonitorThreadTestCase.test_blocked_target_falls_back_instead_of_failing)
+The screenshot case: a saved dead target must not fail every check. ... ok
+test_check_now_never_overlaps (tests.test_power_manager.MonitorThreadTestCase.test_check_now_never_overlaps) ... ok
+test_dead_target_is_reported_once_then_remembered (tests.test_power_manager.MonitorThreadTestCase.test_dead_target_is_reported_once_then_remembered)
+Windows refusing the target is surfaced, then never retried. ... ok
+test_dead_target_switches_to_the_next_candidate_in_the_same_check (tests.test_power_manager.MonitorThreadTestCase.test_dead_target_switches_to_the_next_candidate_in_the_same_check)
+One click should both explain the dead target and fix the plan. ... ok
+test_initial_interval_is_validated (tests.test_power_manager.MonitorThreadTestCase.test_initial_interval_is_validated) ... ok
+test_interval_setter_validates (tests.test_power_manager.MonitorThreadTestCase.test_interval_setter_validates) ... ok
+test_manual_power_actions_are_busy_during_the_scheduled_query (tests.test_power_manager.MonitorThreadTestCase.test_manual_power_actions_are_busy_during_the_scheduled_query) ... ok
+test_missing_target_is_reported_not_replaced (tests.test_power_manager.MonitorThreadTestCase.test_missing_target_is_reported_not_replaced) ... ok
+test_rapid_toggling_keeps_one_worker (tests.test_power_manager.MonitorThreadTestCase.test_rapid_toggling_keeps_one_worker) ... ok
+test_restart_waits_for_the_previous_query_and_discards_its_result (tests.test_power_manager.MonitorThreadTestCase.test_restart_waits_for_the_previous_query_and_discards_its_result) ... ok
+test_running_property_reflects_worker (tests.test_power_manager.MonitorThreadTestCase.test_running_property_reflects_worker) ... ok
+test_stop_cancels_a_switch_waiting_on_the_pre_activation_read (tests.test_power_manager.MonitorThreadTestCase.test_stop_cancels_a_switch_waiting_on_the_pre_activation_read) ... ok
+test_stop_cancels_manual_power_actions_with_monitoring_disabled (tests.test_power_manager.MonitorThreadTestCase.test_stop_cancels_manual_power_actions_with_monitoring_disabled) ... ok
+test_stop_returns_quickly_even_during_a_slow_check (tests.test_power_manager.MonitorThreadTestCase.test_stop_returns_quickly_even_during_a_slow_check) ... ok
+test_unusable_target_is_skipped_and_the_next_one_is_used (tests.test_power_manager.MonitorThreadTestCase.test_unusable_target_is_skipped_and_the_next_one_is_used)
+A plan Windows rejects must not stop the app from fixing the plan. ... ok
+test_worker_exception_is_reported_and_state_reflects_reality (tests.test_power_manager.MonitorThreadTestCase.test_worker_exception_is_reported_and_state_reflects_reality) ... power monitor check failed
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\power_manager.py", line 952, in _worker_entry
+    self._check_and_fix(revision)
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\power_manager.py", line 1073, in _check_and_fix
+    snapshot = get_power_snapshot()
+               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+RuntimeError: boom
+ok
+test_auto_target_adopts_the_running_performance_plan (tests.test_power_manager.ReadOnlyTestCase.test_auto_target_adopts_the_running_performance_plan)
+A running acceptable plan is kept �� the monitor must not fight it. ... ok
+test_auto_target_falls_back_after_a_template_is_blocked (tests.test_power_manager.ReadOnlyTestCase.test_auto_target_falls_back_after_a_template_is_blocked)
+Once Windows refuses a template, the real scheme of that family wins. ... ok
+test_auto_target_keeps_the_running_scheme_of_a_family (tests.test_power_manager.ReadOnlyTestCase.test_auto_target_keeps_the_running_scheme_of_a_family)
+A machine already on its own performance plan is left alone. ... ok
+test_auto_target_prefers_ultimate_when_nothing_is_running (tests.test_power_manager.ReadOnlyTestCase.test_auto_target_prefers_ultimate_when_nothing_is_running)
+With no active plan at all, the higher tier wins. ... ok
+test_auto_target_skips_a_blocked_template (tests.test_power_manager.ReadOnlyTestCase.test_auto_target_skips_a_blocked_template)
+A template Windows refused is never chosen again. ... ok
+test_empty_result_is_not_silent (tests.test_power_manager.ReadOnlyTestCase.test_empty_result_is_not_silent) ... ok
+test_find_and_acceptability_helpers_are_pure (tests.test_power_manager.ReadOnlyTestCase.test_find_and_acceptability_helpers_are_pure) ... ok
+test_permission_denied_is_reported (tests.test_power_manager.ReadOnlyTestCase.test_permission_denied_is_reported) ... ok
+test_plan_matching_target_uses_guid (tests.test_power_manager.ReadOnlyTestCase.test_plan_matching_target_uses_guid) ... ok
+test_read_does_not_duplicate_or_setactive (tests.test_power_manager.ReadOnlyTestCase.test_read_does_not_duplicate_or_setactive) ... ok
+test_renamed_builtin_plan_stays_acceptable (tests.test_power_manager.ReadOnlyTestCase.test_renamed_builtin_plan_stays_acceptable) ... ok
+test_repeated_reads_stay_pure (tests.test_power_manager.ReadOnlyTestCase.test_repeated_reads_stay_pure) ... ok
+test_snapshot_reports_active_plan (tests.test_power_manager.ReadOnlyTestCase.test_snapshot_reports_active_plan) ... ok
+test_switch_result_reports_not_supported (tests.test_power_manager.ReadOnlyTestCase.test_switch_result_reports_not_supported)
+A template Windows refuses to activate is reported, not hidden. ... ok
+test_switch_result_verified_against_the_real_active_plan (tests.test_power_manager.ReadOnlyTestCase.test_switch_result_verified_against_the_real_active_plan)
+If nothing actually changed, success must not be reported. ... ok
+test_switch_to_a_different_guid_is_not_success (tests.test_power_manager.ReadOnlyTestCase.test_switch_to_a_different_guid_is_not_success) ... ok
+test_switching_to_the_active_plan_is_a_noop_success (tests.test_power_manager.ReadOnlyTestCase.test_switching_to_the_active_plan_is_a_noop_success) ... ok
+test_timeout_is_reported_as_timeout (tests.test_power_manager.ReadOnlyTestCase.test_timeout_is_reported_as_timeout) ... ok
+test_existing_schemes_are_not_duplicated_again (tests.test_power_manager.SchemeCreationTestCase.test_existing_schemes_are_not_duplicated_again) ... ok
+test_failure_is_reported_and_retryable (tests.test_power_manager.SchemeCreationTestCase.test_failure_is_reported_and_retryable) ... ok
+test_missing_scheme_is_created_once_and_reported (tests.test_power_manager.SchemeCreationTestCase.test_missing_scheme_is_created_once_and_reported) ... ok
+test_backdrop_preserves_transparent_character_edges (tests.test_rem_theme.RemArtTests.test_backdrop_preserves_transparent_character_edges) ... ok
+test_style_switching_is_wired (tests.test_rem_theme.RemArtTests.test_style_switching_is_wired)
+The UI exposes a picker for the available themes. ... ok
+test_system_theme_is_default_and_rem_remains_available (tests.test_rem_theme.RemArtTests.test_system_theme_is_default_and_rem_remains_available) ... ok
+test_theme_does_not_recolour_character (tests.test_rem_theme.RemArtTests.test_theme_does_not_recolour_character) ... ok
+test_access_failure_reports_the_source_and_available_rows (tests.test_startup_manager.StartupTestCase.test_access_failure_reports_the_source_and_available_rows) ... registry startup read failed for registry_hklm: [Errno 5] Access is denied
+ok
+test_add_creates_new_value (tests.test_startup_manager.StartupTestCase.test_add_creates_new_value) ... ok
+test_add_reports_exists_and_does_not_overwrite (tests.test_startup_manager.StartupTestCase.test_add_reports_exists_and_does_not_overwrite) ... ok
+test_add_reports_failure (tests.test_startup_manager.StartupTestCase.test_add_reports_failure) ... HKCU Run write failed for x: [Errno 5] Access is denied
+ok
+test_add_with_overwrite_replaces_and_reports (tests.test_startup_manager.StartupTestCase.test_add_with_overwrite_replaces_and_reports) ... ok
+test_adding_self_in_source_mode_quotes_executable_and_script_separately (tests.test_startup_manager.StartupTestCase.test_adding_self_in_source_mode_quotes_executable_and_script_separately) ... ok
+test_already_quoted_path_is_not_double_quoted (tests.test_startup_manager.StartupTestCase.test_already_quoted_path_is_not_double_quoted) ... ok
+test_approved_overwrite_refuses_a_command_changed_after_confirmation (tests.test_startup_manager.StartupTestCase.test_approved_overwrite_refuses_a_command_changed_after_confirmation) ... ok
+test_arguments_are_appended (tests.test_startup_manager.StartupTestCase.test_arguments_are_appended) ... ok
+test_backup_of_missing_registry_value_is_none (tests.test_startup_manager.StartupTestCase.test_backup_of_missing_registry_value_is_none) ... ok
+test_backup_rejects_out_of_folder_paths (tests.test_startup_manager.StartupTestCase.test_backup_rejects_out_of_folder_paths) ... ok
+test_case_changes_keep_one_identity_and_deduplicate_legacy_backup (tests.test_startup_manager.StartupTestCase.test_case_changes_keep_one_identity_and_deduplicate_legacy_backup) ... ok
+test_chinese_path_with_spaces_is_quoted (tests.test_startup_manager.StartupTestCase.test_chinese_path_with_spaces_is_quoted) ... ok
+test_empty_path_is_invalid (tests.test_startup_manager.StartupTestCase.test_empty_path_is_invalid) ... ok
+test_folder_backup_then_restore_roundtrip (tests.test_startup_manager.StartupTestCase.test_folder_backup_then_restore_roundtrip) ... ok
+test_get_app_exe_path_is_absolute (tests.test_startup_manager.StartupTestCase.test_get_app_exe_path_is_absolute) ... ok
+test_legacy_name_removal_refuses_ambiguous_names (tests.test_startup_manager.StartupTestCase.test_legacy_name_removal_refuses_ambiguous_names) ... ambiguous or missing startup folder name 'demo' in C:\Users\10524\AppData\Local\Temp\tmp1jj8qfxu\user_startup (2 matches)
+ok
+test_legacy_name_removal_works_when_unambiguous (tests.test_startup_manager.StartupTestCase.test_legacy_name_removal_works_when_unambiguous) ... ok
+test_malformed_registry_backup_is_refused_without_writing (tests.test_startup_manager.StartupTestCase.test_malformed_registry_backup_is_refused_without_writing) ... ok
+test_path_outside_the_startup_folder_is_rejected (tests.test_startup_manager.StartupTestCase.test_path_outside_the_startup_folder_is_rejected) ... refusing to delete outside C:\Users\10524\AppData\Local\Temp\tmp4syo9at4\user_startup: C:\Users\10524\AppData\Local\Temp\tmp4syo9at4\evil.exe
+ok
+test_path_with_spaces_is_quoted (tests.test_startup_manager.StartupTestCase.test_path_with_spaces_is_quoted) ... ok
+test_prefix_sibling_folder_is_rejected (tests.test_startup_manager.StartupTestCase.test_prefix_sibling_folder_is_rejected) ... refusing to delete outside C:\Users\10524\AppData\Local\Temp\tmpb2iyw_sz\user_startup: C:\Users\10524\AppData\Local\Temp\tmpb2iyw_sz\user_startup_evil\x.cmd
+ok
+test_registry_backup_ledger_is_written_atomically (tests.test_startup_manager.StartupTestCase.test_registry_backup_ledger_is_written_atomically) ... ok
+test_registry_backup_restores_value_and_type (tests.test_startup_manager.StartupTestCase.test_registry_backup_restores_value_and_type) ... ok
+test_registry_items_are_read_per_source (tests.test_startup_manager.StartupTestCase.test_registry_items_are_read_per_source) ... ok
+test_registry_removal_failure_is_reported (tests.test_startup_manager.StartupTestCase.test_registry_removal_failure_is_reported) ... registry startup removal open failed (registry_hklm): [Errno 5] Access is denied
+ok
+test_remove_leaves_file_intact_when_backup_cannot_be_saved (tests.test_startup_manager.StartupTestCase.test_remove_leaves_file_intact_when_backup_cannot_be_saved) ... could not back up startup file C:\Users\10524\AppData\Local\Temp\tmpm00oqqmu\user_startup\tool.cmd: [WinError 183] ���ļ��Ѵ���ʱ���޷��������ļ���: 'C:\\Users\\10524\\AppData\\Local\\Temp\\tmpm00oqqmu\\not-a-directory'
+ok
+test_remove_leaves_registry_value_when_ledger_is_corrupt (tests.test_startup_manager.StartupTestCase.test_remove_leaves_registry_value_when_ledger_is_corrupt) ... could not read startup backup ledger: Expecting value: line 1 column 1 (char 0)
+ok
+test_remove_refuses_stale_registry_snapshot_then_removes_current_value (tests.test_startup_manager.StartupTestCase.test_remove_refuses_stale_registry_snapshot_then_removes_current_value) ... ok
+test_remove_refuses_startup_file_changed_after_listing (tests.test_startup_manager.StartupTestCase.test_remove_refuses_startup_file_changed_after_listing) ... ok
+test_removing_one_same_named_file_leaves_the_other (tests.test_startup_manager.StartupTestCase.test_removing_one_same_named_file_leaves_the_other) ... ok
+test_restore_refuses_an_outdated_confirmed_backup_of_the_same_path (tests.test_startup_manager.StartupTestCase.test_restore_refuses_an_outdated_confirmed_backup_of_the_same_path) ... ok
+test_restore_refuses_payload_outside_backup_directory (tests.test_startup_manager.StartupTestCase.test_restore_refuses_payload_outside_backup_directory) ... ok
+test_restore_refuses_to_replace_a_recreated_registry_value (tests.test_startup_manager.StartupTestCase.test_restore_refuses_to_replace_a_recreated_registry_value) ... ok
+test_restore_refuses_to_replace_a_recreated_startup_file (tests.test_startup_manager.StartupTestCase.test_restore_refuses_to_replace_a_recreated_startup_file) ... could not restore startup entry tool: [Errno 17] File exists: 'C:\\Users\\10524\\AppData\\Local\\Temp\\tmp6hzbnj4m\\user_startup\\tool.cmd'
+ok
+test_restore_without_backup_is_a_noop (tests.test_startup_manager.StartupTestCase.test_restore_without_backup_is_a_noop) ... ok
+test_same_name_different_extension_are_distinct_items (tests.test_startup_manager.StartupTestCase.test_same_name_different_extension_are_distinct_items) ... ok
+test_self_command_falls_back_when_argv0_is_a_python_flag (tests.test_startup_manager.StartupTestCase.test_self_command_falls_back_when_argv0_is_a_python_flag) ... ok
+test_self_command_for_frozen_exe (tests.test_startup_manager.StartupTestCase.test_self_command_for_frozen_exe) ... ok
+test_self_command_uses_absolute_paths (tests.test_startup_manager.StartupTestCase.test_self_command_uses_absolute_paths) ... ok
+test_traversal_is_rejected (tests.test_startup_manager.StartupTestCase.test_traversal_is_rejected) ... refusing to delete outside C:\Users\10524\AppData\Local\Temp\tmpfuuxxk9h\user_startup: C:\Users\10524\AppData\Local\Temp\tmpfuuxxk9h\user_startup\..\escape.cmd
+ok
+test_unknown_source_item_is_not_removed (tests.test_startup_manager.StartupTestCase.test_unknown_source_item_is_not_removed) ... unknown registry startup source: 'bogus'
+ok
+test_unknown_sources_are_rejected (tests.test_startup_manager.StartupTestCase.test_unknown_sources_are_rejected) ... unknown registry startup source: 'registry_bogus'
+not a startup folder source: 'startup_folder_bogus'
+ok
+test_unnamed_registry_default_is_neither_listed_nor_removed (tests.test_startup_manager.StartupTestCase.test_unnamed_registry_default_is_neither_listed_nor_removed) ... ok
+test_wrong_folder_for_source_is_rejected (tests.test_startup_manager.StartupTestCase.test_wrong_folder_for_source_is_rejected) ... refusing to delete outside C:\Users\10524\AppData\Local\Temp\tmp3m3o3jtu\user_startup: C:\Users\10524\AppData\Local\Temp\tmp3m3o3jtu\common_startup\shared.cmd
+ok
+test_close_minimizes_when_tray_registration_fails (tests.test_tray.TrayTests.test_close_minimizes_when_tray_registration_fails) ... tray registration rejected by Windows (Shell_NotifyIconW NIM_ADD)
+tray backend failed
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\main.py", line 2547, in run_tray
+    icon._run()
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\site-packages\pystray\_win32.py", line 121, in _run
+    self._menu_hwnd = self._create_window(self._atom)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\site-packages\pystray\_win32.py", line 244, in _create_window
+    hwnd = win32.CreateWindowEx(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10524\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1202, in _execute_mock_call
+    raise result
+OSError: menu window creation failed
+timed out waiting for Windows tray registration
+timed out waiting for Windows tray registration
+ok
+test_startup_rows_have_no_floating_detail_window (tests.test_view_behavior.ViewBehaviorTests.test_startup_rows_have_no_floating_detail_window) ... ok
+
+----------------------------------------------------------------------
+Ran 156 tests in 127.915s
+
+OK
+Cleaning build artifacts (runtime data is preserved)...
+  preserved dist/config.json
+Building exe with PyInstaller...
+
+Build successful: C:\Users\10524\AppData\Local\Temp\tmpags0h4kf\dist\PC_System_Auto_Scripts.exe
+Keep the _internal directory beside the executable.
+Runtime data stays beside the exe: config.json, startup_backups/, pc_auto_scripts.log

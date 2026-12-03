@@ -1,0 +1,2 @@
+usage: measure_motion.py [-h] [--baseline] output
+measure_motion.py: error: unrecognized arguments: --action-interval-ms 300

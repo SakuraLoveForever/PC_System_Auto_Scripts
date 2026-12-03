@@ -1,0 +1,14 @@
+{
+  "motion_requested": true,
+  "system_preference_mocked_on": true,
+  "samples": 133,
+  "actions": 36,
+  "interval_ms_median": 21.011,
+  "interval_ms_p95": 76.283,
+  "interval_ms_max": 227.211,
+  "action_ms_p95": 56.859,
+  "settled_animation_count": 0,
+  "settled_animation_timer_count": 0,
+  "settled_total_tk_timers": 4,
+  "final_page": "power"
+}

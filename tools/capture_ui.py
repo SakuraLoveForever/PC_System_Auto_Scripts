@@ -15,6 +15,7 @@ import logging
 import os
 import sys
 import tempfile
+import threading
 from pathlib import Path
 from unittest import mock
 
@@ -30,6 +31,10 @@ def main() -> int:
     parser.add_argument("--dialog", choices=["setup", "confirm", "target"], default=None)
     parser.add_argument("--page", choices=["power", "startup", "settings"], default="power")
     parser.add_argument("--size", help="override the default full window size")
+    parser.add_argument("--theme", choices=("System", "Rem"), default="System")
+    parser.add_argument("--state", choices=("normal", "empty", "loading", "error", "disabled", "hover", "focus", "form"), default="normal")
+    parser.add_argument("--animations", action="store_true", help="enable app-only motion; never changes Windows settings")
+    parser.add_argument("--frames", type=int, default=1, help="capture PNG frames 50 ms apart (and a GIF) during page entry")
     args = parser.parse_args()
 
     from tests.isolated_desktop import enter_isolated_desktop
@@ -60,13 +65,19 @@ def _capture(args) -> int:
         StartupItem("桌面便签", r"C:\Users\Demo\Startup\桌面便签.lnk", "startup_folder"),
         StartupItem("备份提醒", r"C:\ProgramData\Startup\备份提醒.lnk", "startup_folder_common"),
     ]
-    cfg = dict(m.CONFIG_DEFAULTS, monitor_enabled=False, setup_completed=True,
+    if args.state == "empty":
+        items = []
+    cfg = dict(m.CONFIG_DEFAULTS, style=args.theme, ui_motion="on" if args.animations else "off", monitor_enabled=False, setup_completed=True,
                start_to_tray=False)
     output = Path(args.output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
 
     with mock.patch.object(m.App, "_setup_tray", return_value=False), \
          mock.patch.object(m, "load_config", return_value=cfg), \
+         mock.patch.object(m, "save_config", return_value=(True, "")), \
+         mock.patch.object(m, "get_registry_startup_command", return_value=None), \
+         mock.patch.object(m, "list_backups", return_value=[]), \
+         mock.patch.object(m, "system_animations_enabled", return_value=False), \
          mock.patch.object(m, "get_power_snapshot", return_value=plans), \
          mock.patch.object(m, "get_all_items", return_value=items):
         app = m.App()
@@ -76,15 +87,36 @@ def _capture(args) -> int:
             app.geometry("+60+60")
         app.deiconify()
         captured = False
+        frame_paths = []
+        release = threading.Event()
+        pending = None
 
         def prepare():
+            nonlocal pending
             if not app.winfo_ismapped():
                 app.deiconify()
                 app.after(200, prepare)
                 return
             if args.page != "power":
                 app._show_page(args.page)
-            app.after(250, step_dialog if args.dialog else step_capture)
+            if args.state == "form":
+                app._toggle_startup_add_form()
+                app._startup_add_toggle._on_enter()
+            elif args.state == "error":
+                app._show_check_result("操作失败：示例错误；完整详情仍可查看。" * 8, "error", persistent=True)
+            elif args.state == "disabled":
+                app._check_btn.configure(state="disabled")
+            elif args.state == "hover":
+                app._check_btn._on_enter()
+            elif args.state == "focus":
+                app._check_btn.focus_force()
+            elif args.state == "loading":
+                # Keep a mocked read pending, never block Tk or touch the OS.
+                pending = mock.patch.object(m, "get_all_items", side_effect=lambda: (release.wait(20), items)[1])
+                pending.start()
+                app._refresh_startup_list(force=True)
+            app.after(0 if args.frames > 1 else 250,
+                      step_dialog if args.dialog else step_capture)
 
         def step_capture():
             nonlocal captured
@@ -93,13 +125,27 @@ def _capture(args) -> int:
                 app.after(100, step_capture)
                 return
             try:
-                _grab(app, output, dialog=bool(args.dialog))
+                destination = output if args.frames == 1 else output.with_name(f"{output.stem}-{len(frame_paths):02d}.png")
+                _grab(app, destination, dialog=bool(args.dialog))
+                frame_paths.append(destination)
                 captured = True
-            finally:
-                if args.dialog:
-                    _close_modal(app)
-                else:
-                    shutdown()
+                if len(frame_paths) < args.frames:
+                    app.after(50, step_capture)
+                    return
+                if args.frames > 1:
+                    from PIL import Image
+                    frames = [Image.open(path) for path in frame_paths]
+                    frames[0].save(output.with_suffix(".gif"), save_all=True,
+                                   append_images=frames[1:], duration=50, loop=0)
+                    for frame in frames:
+                        frame.close()
+            except Exception:
+                shutdown()
+                raise
+            if args.dialog:
+                _close_modal(app)
+            else:
+                shutdown()
 
         def step_dialog():
             app.after(400, step_capture)
@@ -119,6 +165,7 @@ def _capture(args) -> int:
             shutdown()
 
         def shutdown():
+            release.set()
             app._closing = True
             app._stop_monitor(save=False)
             _close_modal(app)
@@ -128,11 +175,13 @@ def _capture(args) -> int:
         app.after(30000, shutdown)
         app.mainloop()
         app.destroy()
+        if pending is not None:
+            pending.stop()
 
     if not captured:
         print("Window capture failed", file=sys.stderr)
         return 1
-    print(f"saved {output}")
+    print(f"saved {output.with_suffix('.gif') if args.frames > 1 else output}")
     return 0
 
 

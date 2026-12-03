@@ -1,0 +1,15 @@
+{
+  "source": "working-tree",
+  "motion_requested": true,
+  "system_preference_mocked_on": true,
+  "samples": 143,
+  "actions": 36,
+  "interval_ms_median": 20.004,
+  "interval_ms_p95": 79.231,
+  "interval_ms_max": 198.08,
+  "action_ms_p95": 68.943,
+  "settled_animation_count": 0,
+  "settled_animation_timer_count": 0,
+  "settled_total_tk_timers": 4,
+  "final_page": "power"
+}

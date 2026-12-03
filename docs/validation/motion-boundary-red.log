@@ -1,0 +1,29 @@
+test_focus_border_survives_hover_and_theme_change (tests.test_motion.MotionGuiTests.test_focus_border_survives_hover_and_theme_change) ... FAIL
+test_page_hidden_button_settles_without_pending_work (tests.test_motion.MotionGuiTests.test_page_hidden_button_settles_without_pending_work) ... FAIL
+
+======================================================================
+FAIL: test_focus_border_survives_hover_and_theme_change (tests.test_motion.MotionGuiTests.test_focus_border_survives_hover_and_theme_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 224, in test_focus_border_survives_hover_and_theme_change
+    self.assertEqual(button.cget("border_color"), self.app._style.accent)
+AssertionError: '#8fe0ff' != '#5ec8f8'
+- #8fe0ff
++ #5ec8f8
+
+
+======================================================================
+FAIL: test_page_hidden_button_settles_without_pending_work (tests.test_motion.MotionGuiTests.test_page_hidden_button_settles_without_pending_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 233, in test_page_hidden_button_settles_without_pending_work
+    self.assertEqual(button._display_color, button.cget("fg_color"))
+AssertionError: '#a7c7fa' != '#81AEF7'
+- #a7c7fa
++ #81AEF7
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 14.629s
+
+FAILED (failures=2)

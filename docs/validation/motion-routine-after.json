@@ -1,0 +1,22 @@
+{
+  "source": "working-tree",
+  "action_interval_ms": 300,
+  "motion_requested": true,
+  "system_preference_mocked_on": false,
+  "samples": 677,
+  "actions": 36,
+  "interval_ms_median": 15.451,
+  "interval_ms_p95": 39.601,
+  "interval_ms_max": 125.254,
+  "action_wall_ms_max": 51.956,
+  "action_cpu_ms_max": 46.875,
+  "tick_samples": 284,
+  "tick_wall_ms_max": 19.426,
+  "tick_cpu_ms_max": 15.625,
+  "tick_wall_ms_p95": 3.483,
+  "action_ms_p95": 40.581,
+  "settled_animation_count": 0,
+  "settled_animation_timer_count": 0,
+  "settled_total_tk_timers": 4,
+  "final_page": "power"
+}

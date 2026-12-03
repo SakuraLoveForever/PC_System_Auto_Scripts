@@ -1,0 +1,16 @@
+test_destroy_hovered_widget_cancels_its_transition (tests.test_motion.MotionGuiTests.test_destroy_hovered_widget_cancels_its_transition) ... ok
+test_disable_and_hidden_destroy_cleanup (tests.test_motion.MotionGuiTests.test_disable_and_hidden_destroy_cleanup) ... ok
+test_disabled_button_keyboard_and_no_business_delay (tests.test_motion.MotionGuiTests.test_disabled_button_keyboard_and_no_business_delay) ... ok
+test_rapid_navigation_last_page_and_idle (tests.test_motion.MotionGuiTests.test_rapid_navigation_last_page_and_idle) ... ok
+test_reverse_form_and_focus_return_releases_space (tests.test_motion.MotionGuiTests.test_reverse_form_and_focus_return_releases_space) ... ok
+test_theme_change_during_hover_and_page_has_only_new_colors (tests.test_motion.MotionGuiTests.test_theme_change_during_hover_and_page_has_only_new_colors) ... ok
+test_windows_preference_and_status_error_readability (tests.test_motion.MotionGuiTests.test_windows_preference_and_status_error_readability) ... ok
+test_cancel_does_not_finish_and_disabled_is_immediate (tests.test_motion.MotionSchedulerTests.test_cancel_does_not_finish_and_disabled_is_immediate) ... ok
+test_elapsed_time_finishes_exactly_and_leaves_no_timer (tests.test_motion.MotionSchedulerTests.test_elapsed_time_finishes_exactly_and_leaves_no_timer) ... ok
+test_finish_all_settles_and_cancels (tests.test_motion.MotionSchedulerTests.test_finish_all_settles_and_cancels) ... ok
+test_replacement_never_runs_stale_finish (tests.test_motion.MotionSchedulerTests.test_replacement_never_runs_stale_finish) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 24.674s
+
+OK

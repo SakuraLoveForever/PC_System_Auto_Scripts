@@ -1,0 +1,15 @@
+{
+  "source": "2c1977c",
+  "motion_requested": true,
+  "system_preference_mocked_on": true,
+  "samples": 95,
+  "actions": 36,
+  "interval_ms_median": 76.147,
+  "interval_ms_p95": 151.314,
+  "interval_ms_max": 254.761,
+  "action_ms_p95": 128.762,
+  "settled_animation_count": 0,
+  "settled_animation_timer_count": 0,
+  "settled_total_tk_timers": 4,
+  "final_page": "power"
+}

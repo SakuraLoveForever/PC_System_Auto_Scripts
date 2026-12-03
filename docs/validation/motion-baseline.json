@@ -1,0 +1,12 @@
+{
+  "samples": 183,
+  "actions": 36,
+  "interval_ms_median": 15.476,
+  "interval_ms_p95": 22.536,
+  "interval_ms_max": 52.033,
+  "action_ms_p95": 8.427,
+  "settled_animation_count": 0,
+  "settled_animation_timer_count": 0,
+  "settled_total_tk_timers": 4,
+  "final_page": "power"
+}

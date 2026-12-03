@@ -118,6 +118,9 @@ class GuiRegressionTestCase(unittest.TestCase):
 
     def _load_config(self):
         cfg = dict(main_module.CONFIG_DEFAULTS)
+        # The original geometry contracts assert immediate final layout.
+        # Animated paths have their own real-Tk tests in test_motion.py.
+        cfg["ui_motion"] = "off"
         cfg["start_to_tray"] = False
         cfg["monitor_enabled"] = False
         cfg["setup_completed"] = True

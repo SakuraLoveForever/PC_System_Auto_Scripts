@@ -28,6 +28,7 @@ from tkinter import Frame as TkFrame, Menu, StringVar, filedialog, ttk, font as 
 from pypinyin import lazy_pinyin, Style
 from styles import STYLES, STYLE_ALIASES, DEFAULT_STYLE, DesignStyle
 import rem_theme
+from ui_motion import MotionButton, MotionScheduler, mix_color, system_animations_enabled
 from power_manager import (
     PowerMonitor,
     create_missing_builtin_schemes,
@@ -69,6 +70,7 @@ ICON_FILE = BASE_DIR / "app_icon.ico"
 APP_DIR_NAME = "PC_System_Auto_Scripts"
 
 CONFIG_DEFAULTS = {
+    "ui_motion": "on",
     "style": DEFAULT_STYLE,
     "language": DEFAULT_LANG,
     "monitor_enabled": False,
@@ -266,6 +268,7 @@ def _normalize_config(raw) -> dict:
     cfg["target_guid"] = _coerce_guid(raw.get("target_guid"))
     cfg["minimize_to_tray"] = _coerce_bool(raw.get("minimize_to_tray"), True)
     cfg["start_to_tray"] = _coerce_bool(raw.get("start_to_tray"), True)
+    cfg["ui_motion"] = _coerce_choice(raw.get("ui_motion"), ("on", "off", "system"), "on")
     cfg["col_widths"] = _coerce_col_widths(raw.get("col_widths"))
     cfg["setup_completed"] = _coerce_bool(raw.get("setup_completed"), False)
     cfg["unsupported_targets"] = _coerce_guid_list(raw.get("unsupported_targets"))
@@ -654,6 +657,12 @@ class App(ctk.CTk):
         self._tray_thread = None
         self._closing = False
         self._running = True  # for IPC server loop
+        self._system_animations = (system_animations_enabled()
+                                   if self.cfg["ui_motion"] == "system" else False)
+        self._motion = MotionScheduler(self, self._animations_enabled)
+        self.bind("<Unmap>", self._on_motion_unmap, add="+")
+        self.bind("<Map>", self._on_motion_map, add="+")
+        self.bind("<Destroy>", self._on_motion_destroy, add="+")
 
         # Worker threads never touch Tk directly: they post closures here and the
         # main thread drains the queue. Calling Tk from another thread raises
@@ -812,6 +821,7 @@ class App(ctk.CTk):
         style = STYLES.get(STYLE_ALIASES.get(label, label))
         if style is None or style is self._style:
             return
+        self._motion.finish_all()
         self._style = style
         self.cfg["style"] = self.cfg["ui_theme"] = style.name
         self._persist_config()
@@ -824,6 +834,9 @@ class App(ctk.CTk):
         self._style_startup_table()
         self._fit_status_text()
         self._update_tray_icon_color()
+        focused = self.focus_get()
+        if isinstance(focused, MotionButton):
+            focused.configure(border_color=style.accent)
 
     def _label(self, parent, text="", *, size=13, role="text_primary", bold=False, **kwargs):
         return self._reg(ctk.CTkLabel(parent, text=text, anchor="w",
@@ -832,7 +845,7 @@ class App(ctk.CTk):
                          lambda widget, style: widget.configure(text_color=getattr(style, role)))
 
     def _button(self, parent, text, command, *, width=96, height=28, primary=False, **kwargs):
-        button = ctk.CTkButton(parent, text=text, command=command, width=width, height=height,
+        button = MotionButton(parent, motion=self._motion, text=text, command=command, width=width, height=height,
                                font=ctk.CTkFont(family=_ui_font_family(), size=12,
                                                 weight="bold" if primary else "normal"), **kwargs)
         self._reg(button, apply_btn_style if primary else apply_btn_secondary)
@@ -877,12 +890,18 @@ class App(ctk.CTk):
                                   width=72, height=30)
             button.grid(row=0, column=column, padx=(5, 0), pady=4)
             self._nav_buttons[key] = button
+            TkFrame.bind(button, "<FocusOut>", lambda _: self._update_nav_style())
+        self._nav_indicator = self._reg(ctk.CTkFrame(tabs, width=48, height=2, corner_radius=1),
+                                        lambda widget, style: widget.configure(fg_color=style.accent))
+        self._nav_x = 17.0
+        self._nav_indicator.place(x=self._nav_x, y=35)
         self._brand_icon = self._label(tabs, width=24, size=14, role="accent")
 
         host = ctk.CTkFrame(shell, fg_color="transparent", corner_radius=0)
         host.grid(row=1, column=0, padx=7, pady=6, sticky="nsew")
         host.grid_rowconfigure(0, weight=1)
         host.grid_columnconfigure(0, weight=1)
+        self._page_host = host
         self._pages = {
             key: ctk.CTkFrame(host, fg_color="transparent", corner_radius=0)
             for key in self.PAGE_TITLES
@@ -900,20 +919,37 @@ class App(ctk.CTk):
     def _show_page(self, key: str):
         if self._closing or key == self._page:
             return
-        if self._page is not None:
-            self._pages[self._page].grid_remove()
+        initial = self._page is None
+        self._motion.cancel("page")
+        if not initial:
+            if self._page == "startup":
+                self._motion.finish("form")
+            self._pages[self._page].place_forget()
         self._page = key
-        self._pages[key].grid(row=0, column=0, sticky="nsew")
+        page = self._pages[key]
+        page.place(x=0, y=0, relwidth=1, relheight=1)
         self._update_nav_style()
+        if not initial:
+            self._motion.animate("page", 200, lambda t: page.place(
+                x=round(12 * (1 - t)), y=0, relwidth=1, relheight=1))
+        target = 17 + list(self.PAGE_TITLES).index(key) * 77
+        start = self._nav_x
+        def move(t):
+            self._nav_x = start + (target - start) * t
+            self._nav_indicator.place(x=self._nav_x, y=35)
+        self._motion.animate("navigation", 200, move)
 
     def _update_nav_style(self):
         s = self._style
+        focused = self.focus_get()
         for key, button in self._nav_buttons.items():
             selected = key == self._page
-            button.configure(fg_color=s.card_elevated if selected else s.surface,
-                             text_color=s.accent if selected else s.text_secondary,
-                             border_color=s.border_strong if selected else s.surface,
-                             hover_color=s.card_elevated)
+            colors = dict(fg_color=s.card_elevated if selected else s.surface,
+                          text_color=s.accent if selected else s.text_secondary,
+                          border_color=s.accent if button is focused else (s.border_strong if selected else s.surface),
+                          hover_color=s.card_elevated)
+            if any(button.cget(name) != color for name, color in colors.items()):
+                button.configure(**colors)
 
     def _build_power_page(self, page):
         card = self._power_card = self._card(page)
@@ -997,13 +1033,25 @@ class App(ctk.CTk):
                 switch.select()
             switch.grid(row=index, column=1, sticky="e", padx=9, pady=4)
 
+        self._label(card, "界面动效", role="text_secondary").grid(
+            row=3, column=0, sticky="w", padx=9, pady=4)
+        motion_choices = {"开启": "on", "关闭": "off", "跟随系统": "system"}
+        self._motion_dropdown = self._dropdown(
+            card, list(motion_choices), 138,
+            lambda choice: self._set_setting("ui_motion", motion_choices[choice]))
+        self._motion_dropdown.set({value: label for label, value in motion_choices.items()}[self.cfg["ui_motion"]])
+        self._motion_dropdown.grid(row=3, column=1, sticky="e", padx=9, pady=4)
+
         self._label(card, "程序随 Windows 启动", role="text_secondary").grid(
-            row=3, column=0, sticky="w", padx=9, pady=5)
+            row=4, column=0, sticky="w", padx=9, pady=5)
         self._startup_self_btn = self._button(card, "启用自启", self._toggle_self_startup, width=82)
-        self._startup_self_btn.grid(row=3, column=1, sticky="e", padx=9, pady=5)
+        self._startup_self_btn.grid(row=4, column=1, sticky="e", padx=9, pady=5)
 
     def _set_setting(self, key, value):
         self.cfg[key] = value
+        if key == "ui_motion":
+            self._system_animations = system_animations_enabled() if value == "system" else False
+            self._motion.finish_all()
         self._persist_config()
 
     # ==================================================================
@@ -1155,7 +1203,12 @@ class App(ctk.CTk):
             width=54, height=28)
         self._startup_delete_btn.grid(row=0, column=2, padx=(6, 0))
 
-        form = self._startup_add_form = ctk.CTkFrame(card, fg_color="transparent")
+        self._startup_form_open = False
+        self._startup_form_height = 0.0
+        self._startup_form_clip = ctk.CTkFrame(card, fg_color="transparent", height=0)
+        self._startup_form_clip.grid_propagate(False)
+        form = self._startup_add_form = ctk.CTkFrame(self._startup_form_clip, fg_color="transparent")
+        form.place(x=0, y=0, relwidth=1)
         form.grid_columnconfigure(3, weight=1)
         self._label(form, "名称", role="text_secondary").grid(row=0, column=0, padx=(0, 5))
         self._startup_name_entry = self._entry(form, width=86)
@@ -1171,21 +1224,34 @@ class App(ctk.CTk):
         self._startup_add_btn.grid(row=0, column=5)
 
     def _toggle_startup_add_form(self):
-        if self._startup_add_form.winfo_manager():
+        if self._startup_form_open:
             self._hide_startup_add_form()
         else:
-            self._startup_add_form.grid(row=3, column=0, sticky="ew", padx=7, pady=(0, 6))
-            self._startup_add_toggle.configure(text="收起")
+            self._animate_startup_form(True)
             self._startup_name_entry.focus_set()
+
+    def _animate_startup_form(self, opened):
+        self._startup_form_open = opened
+        clip = self._startup_form_clip
+        clip.grid(row=3, column=0, sticky="ew", padx=7)
+        start = self._startup_form_height
+        target = 34 if opened else 0
+        self._startup_add_toggle.configure(text="收起" if opened else "添加")
+        def resize(t):
+            self._startup_form_height = start + (target - start) * t
+            clip.configure(height=max(1, round(self._startup_form_height)))
+        def finish():
+            if not opened:
+                clip.grid_remove()
+        self._motion.animate("form", 180, resize, finish)
 
     def _hide_startup_add_form(self):
         focused = self.focus_get()
         while focused is not None and focused is not self._startup_add_form:
             focused = focused.master
-        self._startup_add_form.grid_remove()
-        self._startup_add_toggle.configure(text="添加")
         if self._page == "startup" and focused is self._startup_add_form:
             self._startup_add_toggle.focus_set()
+        self._animate_startup_form(False)
 
     def _style_startup_table(self):
         s = self._style
@@ -2305,7 +2371,13 @@ class App(ctk.CTk):
     def _show_check_result(self, msg: str, kind: str = "info", persistent: bool = False):
         self._status_message = msg
         self._status_kind = kind
+        self._motion.cancel("status")
         self._fit_status_text()
+        if msg and kind != "error":
+            end = self._check_result_label.cget("text_color")
+            start = mix_color(end, self._style.text_primary, .28)
+            self._motion.animate("status", 220, lambda t: self._check_result_label.configure(
+                text_color=mix_color(start, end, t)))
         if self._status_clear_job is not None:
             self.after_cancel(self._status_clear_job)
             self._status_clear_job = None
@@ -2575,6 +2647,31 @@ class App(ctk.CTk):
     # ==================================================================
     # Window lifecycle
     # ==================================================================
+
+    def _animations_enabled(self):
+        mode = self.cfg["ui_motion"]
+        return (mode == "on" or (mode == "system" and self._system_animations)) and self._window_visible and not self._closing
+
+    def _on_motion_unmap(self, event):
+        if event.widget is self:
+            self._window_visible = False
+            self._motion.finish_all()
+
+    def _on_motion_map(self, event):
+        if event.widget is self:
+            self._window_visible = True
+            if self.cfg["ui_motion"] == "system":
+                self._system_animations = system_animations_enabled()
+                if not self._system_animations:
+                    self._motion.finish_all()
+
+    def _on_motion_destroy(self, event):
+        if event.widget is self:
+            self._motion.finish_all()
+
+    def destroy(self):
+        self._motion.finish_all()
+        super().destroy()
 
     def _on_close(self):
         if not self.cfg.get("minimize_to_tray", True):

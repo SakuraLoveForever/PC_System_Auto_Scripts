@@ -1,0 +1,69 @@
+test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) ...
+  test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='power') ... FAIL
+  test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='startup') ... FAIL
+  test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='settings') ... FAIL
+  test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=2.0, page='power') ... FAIL
+  test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=2.0, page='startup') ... FAIL
+  test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=2.0, page='settings') ... FAIL
+test_runtime_scaling_preserves_settled_and_in_flight_positions (tests.test_motion.MotionGuiTests.test_runtime_scaling_preserves_settled_and_in_flight_positions) ... FAIL
+
+======================================================================
+FAIL: test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='power')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 321, in test_scaled_navigation_and_page_entry_use_logical_coordinates
+    self.assertEqual(int(page.place_info()["x"]), round(12 * scale))
+AssertionError: 12 != 18
+
+======================================================================
+FAIL: test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='startup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 321, in test_scaled_navigation_and_page_entry_use_logical_coordinates
+    self.assertEqual(int(page.place_info()["x"]), round(12 * scale))
+AssertionError: 12 != 18
+
+======================================================================
+FAIL: test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=1.5, page='settings')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 321, in test_scaled_navigation_and_page_entry_use_logical_coordinates
+    self.assertEqual(int(page.place_info()["x"]), round(12 * scale))
+AssertionError: 12 != 18
+
+======================================================================
+FAIL: test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=2.0, page='power')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 321, in test_scaled_navigation_and_page_entry_use_logical_coordinates
+    self.assertEqual(int(page.place_info()["x"]), round(12 * scale))
+AssertionError: 12 != 24
+
+======================================================================
+FAIL: test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=2.0, page='startup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 321, in test_scaled_navigation_and_page_entry_use_logical_coordinates
+    self.assertEqual(int(page.place_info()["x"]), round(12 * scale))
+AssertionError: 12 != 24
+
+======================================================================
+FAIL: test_scaled_navigation_and_page_entry_use_logical_coordinates (tests.test_motion.MotionGuiTests.test_scaled_navigation_and_page_entry_use_logical_coordinates) (scale=2.0, page='settings')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 321, in test_scaled_navigation_and_page_entry_use_logical_coordinates
+    self.assertEqual(int(page.place_info()["x"]), round(12 * scale))
+AssertionError: 12 != 24
+
+======================================================================
+FAIL: test_runtime_scaling_preserves_settled_and_in_flight_positions (tests.test_motion.MotionGuiTests.test_runtime_scaling_preserves_settled_and_in_flight_positions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 342, in test_runtime_scaling_preserves_settled_and_in_flight_positions
+    self.assertAlmostEqual(self.app._nav_indicator.winfo_x(), button.winfo_x() + 18, delta=2)
+AssertionError: 26 != 258 within 2 delta (232 difference)
+
+----------------------------------------------------------------------
+Ran 2 tests in 20.193s
+
+FAILED (failures=7)

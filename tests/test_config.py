@@ -46,6 +46,17 @@ class ConfigTestCase(unittest.TestCase):
             payload if isinstance(payload, str) else json.dumps(payload),
             encoding="utf-8")
 
+    def test_motion_preference_is_default_on_normalized_and_persisted(self):
+        self.assertEqual(self.main.load_config()["ui_motion"], "on")
+        for mode in ("on", "off", "system"):
+            self._write_config({"ui_motion": mode})
+            cfg = self.main.load_config()
+            self.assertEqual(cfg["ui_motion"], mode)
+            self.assertEqual(self.main.save_config(cfg), (True, ""))
+            self.assertEqual(self._fresh_main().load_config()["ui_motion"], mode)
+        self._write_config({"ui_motion": "invalid"})
+        self.assertEqual(self.main.load_config()["ui_motion"], "on")
+
     # --- P1.1: monitor_enabled must survive a restart ---------------------
 
     def test_legacy_appearance_settings_migrate_to_chinese_system(self):

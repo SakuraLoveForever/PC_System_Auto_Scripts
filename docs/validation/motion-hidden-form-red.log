@@ -1,0 +1,14 @@
+test_leaving_startup_settles_hidden_form (tests.test_motion.MotionGuiTests.test_leaving_startup_settles_hidden_form) ... FAIL
+
+======================================================================
+FAIL: test_leaving_startup_settles_hidden_form (tests.test_motion.MotionGuiTests.test_leaving_startup_settles_hidden_form)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py", line 273, in test_leaving_startup_settles_hidden_form
+    self.assertNotIn("form", self.app._motion.active_keys)
+AssertionError: 'form' unexpectedly found in ('form', 'page', 'navigation')
+
+----------------------------------------------------------------------
+Ran 1 test in 5.489s
+
+FAILED (failures=1)

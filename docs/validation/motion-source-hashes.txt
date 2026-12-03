@@ -1,0 +1,28 @@
+
+Algorithm : SHA256
+Hash      : F6DF62600FA167AB1BFA254A89F690873077A55F11C2B48A5474434CB96FD906
+Path      : E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\main.py
+
+Algorithm : SHA256
+Hash      : 0EAC1344AF31355788AD769C25AAB93B194E3DDE2BAAE8C09128FCEDBB94BD4A
+Path      : E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\ui_motion.py
+
+Algorithm : SHA256
+Hash      : 39597A33CBAE6A3C8ADC93845557876E0A18BE010902ED87E60ADC9AFE2AB0B6
+Path      : E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_config.py
+
+Algorithm : SHA256
+Hash      : D5C196C6D9AA307D3BEC6C9DFFA5CACA6CA800FBC4FCC71E7FEFBF35CCD403D1
+Path      : E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_gui_regressions.py
+
+Algorithm : SHA256
+Hash      : 69241C500527E323313D56685F96EE33D0AA68AF5AE45F46368B12B3ED82934D
+Path      : E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tests\test_motion.py
+
+Algorithm : SHA256
+Hash      : 2F660ACF6F406BBFE27F2B813F98D84E1D2952DA5133C25FADA1D3B3B0445054
+Path      : E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tools\capture_ui.py
+
+Algorithm : SHA256
+Hash      : CF6A0D5D872D07D545DD2E0EA3A9179D0D4BA37B42812269E3F9E0F1E9462076
+Path      : E:\dev\my_projects\Vibe Coding\PC_System_Auto_Scripts\tools\measure_motion.py
