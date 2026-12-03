@@ -31,4 +31,14 @@ py -3.12 tests/run_tests.py
 py -3.12 build.py
 ```
 
+常规构建会在复制 EXE 后清除该文件的完整性标签，让应用沿用启动者的完整性级别；保留 `dist` 中的配置、备份与日志。
+
+独立预览包或其他自定义 PyInstaller 输出也需要执行相同收尾。不要只执行 `build.CMD` 就交付；打包完成后调用 `build.finalize_executable(exe)`，或对已有包运行：
+
+```powershell
+py -3.12 build.py --finalize-only "build/motion-preview/PC_System_Auto_Scripts/PC_System_Auto_Scripts.exe"
+```
+
+此命令只处理指定 EXE 的完整性标签，不运行 PyInstaller、不清理或复制文件、不修改目录 ACL 或文件 DACL，也不改配置、备份和日志。Windows API 失败时抛出错误并以非零状态退出；应先解决报错，再交付。已启动的进程需要退出后重新启动，文件标签变化不会更新其现有令牌。
+
 MIT 许可证
