@@ -30,7 +30,12 @@ except Exception as exc:  # pragma: no cover - environment dependent
     _GUI_IMPORT_ERROR = str(exc)
 
 if not _GUI_IMPORT_ERROR:
-    import main as main_module
+    import application as main_module
+    import app_dialogs
+    import power_controller
+    import startup_controller
+    import tray_controller
+    import windows_runtime
     import power_manager as pm
     import startup_manager as sm
 
@@ -66,26 +71,35 @@ class GuiRegressionTestCase(unittest.TestCase):
         self.confirm_answer = True
         self.confirm_calls = []
 
+        # The motion benchmark can load the historical monolithic entry point.
+        # Patch each actual caller, so neither version can escape the OS doubles.
+        legacy = main_module.__name__ == "motion_baseline"
+        power_api = main_module if legacy else power_controller
+        startup_api = main_module if legacy else startup_controller
+        dialog_api = main_module if legacy else app_dialogs
+        tray_api = main_module if legacy else tray_controller
+        runtime_api = main_module if legacy else windows_runtime
+
         self._patches = [
             mock.patch.object(main_module, "load_config", side_effect=self._load_config),
             mock.patch.object(main_module, "save_config", side_effect=self._save_config),
-            mock.patch.object(main_module, "DATA_DIR", self.root),
-            mock.patch.object(main_module, "ICON_FILE", self.root / "app_icon.ico"),
-            mock.patch.object(main_module, "_create_tray_icon", return_value=object()),
-            mock.patch.object(main_module, "get_power_snapshot", side_effect=lambda: self.snapshot),
+            mock.patch.object(startup_api, "DATA_DIR", self.root),
+            mock.patch.object(tray_api, "_create_tray_icon", return_value=object()),
+            mock.patch.object(power_api, "get_power_snapshot", side_effect=lambda: self.snapshot),
+            mock.patch.object(dialog_api, "get_power_snapshot", side_effect=lambda: self.snapshot),
             mock.patch.object(pm, "get_power_snapshot", side_effect=lambda: self.snapshot),
-            mock.patch.object(main_module, "get_all_items", side_effect=self._get_all_items),
+            mock.patch.object(startup_api, "get_all_items", side_effect=self._get_all_items),
             mock.patch.object(pm, "switch_active_plan", side_effect=self._set_active_plan),
-            mock.patch.object(main_module, "create_missing_builtin_schemes",
+            mock.patch.object(power_api, "create_missing_builtin_schemes",
                               side_effect=self._create_schemes),
-            mock.patch.object(main_module, "remove_with_backup", side_effect=self._remove_with_backup),
-            mock.patch.object(main_module, "restore_backup", return_value=True),
-            mock.patch.object(main_module, "get_registry_startup_command", side_effect=self._get_current_command),
-            mock.patch.object(main_module, "list_backups", side_effect=lambda *a, **k: []),
-            mock.patch.object(main_module, "add_registry_startup",
+            mock.patch.object(startup_api, "remove_with_backup", side_effect=self._remove_with_backup),
+            mock.patch.object(startup_api, "restore_backup", return_value=True),
+            mock.patch.object(startup_api, "get_registry_startup_command", side_effect=self._get_current_command),
+            mock.patch.object(startup_api, "list_backups", side_effect=lambda *a, **k: []),
+            mock.patch.object(startup_api, "add_registry_startup",
                               side_effect=self._add_registry_startup),
             mock.patch.object(main_module.App, "_setup_tray", return_value=False),
-            mock.patch.object(main_module, "_start_ipc_server", return_value=True),
+            mock.patch.object(runtime_api, "_start_ipc_server", return_value=True),
             # Confirm dialogs are exercised for content; here we auto-answer.
             mock.patch.object(main_module.App, "_ask_confirm", side_effect=self._confirm),
             mock.patch.object(main_module.App, "_show_first_run_setup", return_value=None),
@@ -360,7 +374,7 @@ class GuiRegressionTestCase(unittest.TestCase):
     def test_failed_backup_leaves_entry_and_explains_why(self):
         item = sm.StartupItem(name="demo", path=r"C:\demo.exe", source="registry")
         self.registry[item.identity()] = item
-        with mock.patch.object(main_module, "remove_with_backup", return_value="backup_failed"):
+        with mock.patch.object(startup_controller, "remove_with_backup", return_value="backup_failed"):
             self.app._remove_startup_item(item)
             self.assertTrue(self._wait_for(lambda: "备份失败" in self._status_text()))
         self.assertIn(item.identity(), self.registry)
@@ -620,7 +634,7 @@ class GuiRegressionTestCase(unittest.TestCase):
             time.sleep(0.3)
             return self.snapshot
 
-        with mock.patch.object(main_module, "get_power_snapshot", side_effect=slow_snapshot):
+        with mock.patch.object(power_controller, "get_power_snapshot", side_effect=slow_snapshot):
             self.app._refresh_power_status()
             time.sleep(0.05)
             self._destroy_app()

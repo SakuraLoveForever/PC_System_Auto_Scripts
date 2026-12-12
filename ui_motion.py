@@ -107,7 +107,12 @@ class MotionButton(ctk.CTkButton):
         self._pressed = False
         self._display_color = None
         self._configuring = False
+        self._keyboard_focus = False
+        self._focus_color = None
+        self._normal_fg_color = None
+        self._disabled_fg_color = None
         super().__init__(*args, **kwargs)
+        self._normal_fg_color = self._fg_color
         self._display_color = self._apply_appearance_mode(self._fg_color)
         self.bind("<ButtonRelease-1>", self._released)
         TkFrame.bind(self, "<Unmap>", self._unmapped, add="+")
@@ -137,6 +142,24 @@ class MotionButton(ctk.CTkButton):
         super()._draw(no_color_updates)
         if self._display_color is not None and not self._configuring:
             self._paint(self._display_color)
+        self._draw_keyboard_focus()
+
+    def set_keyboard_focus(self, focused, color=None):
+        self._keyboard_focus = focused
+        if color is not None:
+            self._focus_color = color
+        self._draw_keyboard_focus()
+
+    def _draw_keyboard_focus(self):
+        self._canvas.delete("keyboard_focus")
+        if self._keyboard_focus and self._focus_color:
+            inset = self._apply_widget_scaling(3)
+            self._canvas.create_rectangle(
+                inset, inset,
+                self._apply_widget_scaling(self._current_width) - inset,
+                self._apply_widget_scaling(self._current_height) - inset,
+                outline=self._focus_color, width=max(1, self._apply_widget_scaling(1)),
+                dash=(2, 2), tags="keyboard_focus")
 
     def _target_color(self):
         if self._state == "disabled":
@@ -149,7 +172,7 @@ class MotionButton(ctk.CTkButton):
         if event.widget is self:
             self._motion.cancel(self)
             self._hovered = self._pressed = False
-            self._paint(self._fg_color)
+            self._paint(self._target_color())
 
     def _transition(self, duration=120):
         start = self._display_color
@@ -161,6 +184,15 @@ class MotionButton(ctk.CTkButton):
         self._motion.animate(self, duration, lambda t: self._paint(mix_color(start, end, t)))
 
     def configure(self, require_redraw=False, **kwargs):
+        if "disabled_fg_color" in kwargs:
+            self._disabled_fg_color = kwargs.pop("disabled_fg_color")
+        if "fg_color" in kwargs:
+            self._normal_fg_color = kwargs["fg_color"]
+        state = kwargs.get("state", self._state)
+        if state == "disabled" and self._disabled_fg_color is not None:
+            kwargs["fg_color"] = self._disabled_fg_color
+        elif kwargs.get("state") == "normal" and self._normal_fg_color is not None:
+            kwargs["fg_color"] = self._normal_fg_color
         self._configuring = True
         super().configure(require_redraw=require_redraw, **kwargs)
         self._configuring = False

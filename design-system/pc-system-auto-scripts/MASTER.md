@@ -1,4 +1,22 @@
-# PC System Auto Scripts — Motion Design System
+# PC System Auto Scripts — Desktop Design System
+
+## 2026-12-12 architecture and UI refresh
+
+保留 CustomTkinter 5.2.2、Tk 原生表格、580×290 默认窗口、510×270 最小窗口和七套既有主题。不迁移 Web，不新增运行依赖，不改变注册表、电源、备份与托盘语义。视图拆为独立 `desktop_ui` 包，由应用控制器提供状态与操作；视图不导入应用入口或系统操作模块。
+
+- **方向：** 精致、克制的 Windows 控制中心。石墨蓝底与轻量卡片建立层级，保留雷姆主题的蓝调头像。导航使用同一套本地绘制的细线图标与中文文字，不使用 emoji，不用持续动效填补空白。
+- **色彩：** 沿用语义 token；System 以深石墨底、低饱和蓝色主操作及可读的次级文字为主。其他主题仅提高必要的弱文字对比度，不替换主题身份。成功、目标不一致和失败同时提供文字，颜色不是唯一信息来源。
+- **字体：** 使用本机中文 UI 字体回退；正文 12–13、分组标题 11–12、当前电源方案 22。控件字号不随主题任意变化。原生表格继续按 DPI 显式缩放。
+- **布局与间距：** 保留单行三页导航及原有 72 像素按钮与指示条位置。页面外侧 7，卡片内侧 10–12，组间 8，行间 4–6。电源页突出当前方案及主操作，监控目标与间隔独立成组。设置分为外观体验、启动托盘两个区。启动项优先留给表格，过滤与选择操作不混合。
+- **圆角与层级：** 卡片 8–12，输入 6–8，按钮 6–8；使用一像素边框与表面色区分层级，不模拟不稳定的桌面阴影或模糊玻璃。
+- **反馈：** 顶部状态区在无操作消息时显示真实监控状态；操作消息和完整详情优先。启动项区区分加载、读取失败、真正空数据与筛选无匹配，保留刷新和重置筛选的恢复路径。禁用状态不靠颜色猜测，不允许重复提交。
+- **键盘：** 保留 Tab、Enter、Space 与原生表格键盘行为。仅启动项页且无模态 grab 时，Ctrl+F 聚焦搜索，Escape 优先收起添加表单，再清空查询。不会吞掉确认弹窗的 Escape。
+- **焦点与禁用：** 按钮保留 accent 外边框，并在控件内部绘制高对比虚线焦点框，不改变几何或占位。禁用按钮实际前景底切为当前主题 surface，文字用 text_secondary；恢复可操作后还原正常主/次操作色。下拉与开关使用原生外框焦点。短生命周期对话框按钮不进入全局主题重放清单。
+- **详情与隐藏状态：** 启动项选中后可显式打开只读详情，完整命令可选择复制，不启用悬停浮窗。折叠表单、重置筛选按钮、隐藏头像使用可跨 DPI 保持隐藏的几何状态；不是只在当前帧遮挡。
+- **动效：** 沿用下方可取消补间，不增加循环重绘；关闭动效即时落定，跟随系统时遵守 Windows 偏好。缩放只使用 CTk 逻辑坐标。
+- **复用：** 复用已安装且固定的 CustomTkinter（MIT）、Pillow、Tk/ttk 和现有 MotionScheduler。参考 [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)、[官方 Frame 分层](https://customtkinter.tomschimansky.com/tutorial/frames/)、[5.2.2 复杂布局示例](https://github.com/TomSchimansky/CustomTkinter/blob/v5.2.2/examples/complex_example.py)、[CTkImage 缩放](https://customtkinter.tomschimansky.com/documentation/utility-classes/image/) 与 [ttk Treeview](https://docs.python.org/3.12/library/tkinter.ttk.html#treeview)。上游键盘支持仍有 [Issue #2786](https://github.com/TomSchimansky/CustomTkinter/issues/2786)，[PR #1412](https://github.com/TomSchimansky/CustomTkinter/pull/1412) 已关闭；保留本项目已测试的焦点适配，不将未合入代码当作能力。
+
+验收使用隔离桌面与模拟系统数据；核对三页、System/Rem、最小尺寸、100%/150%/200% 缩放、空/加载/错误/禁用/悬停/焦点以及主题切换。真实系统操作和原运行 EXE 不在此次 UI 检查范围内。
 
 ## Intent and scope
 

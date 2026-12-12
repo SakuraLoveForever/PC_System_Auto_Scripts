@@ -7,7 +7,7 @@ from unittest import mock
 from PIL import Image
 from pystray._win32 import win32
 
-from main import App, I18n
+from application import App, I18n
 
 
 class TrayTests(unittest.TestCase):

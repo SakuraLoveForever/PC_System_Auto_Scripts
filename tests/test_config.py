@@ -1,4 +1,4 @@
-"""Regression tests for config loading/saving (main.py) — no GUI, no system writes.
+"""Regression tests for config loading/saving — no GUI, no system writes.
 
 Run:  python -m unittest discover -s tests -v
 """
@@ -34,9 +34,9 @@ class ConfigTestCase(unittest.TestCase):
         self._tmp.cleanup()
 
     def _fresh_main(self):
-        for name in ("main",):
+        for name in ("config_store",):
             sys.modules.pop(name, None)
-        module = importlib.import_module("main")
+        module = importlib.import_module("config_store")
         # Point the module at a throwaway config path (import-time constant).
         module.CONFIG_FILE = self.tmp / "config.json"
         return module

@@ -19,11 +19,18 @@ class RemArtTests(unittest.TestCase):
 
     def test_style_switching_is_wired(self):
         """The UI exposes a picker for the available themes."""
-        import ast
-        from pathlib import Path
-        tree = ast.parse((Path(__file__).resolve().parents[1] / "main.py").read_text(encoding="utf-8"))
-        methods = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
-        self.assertIn("_switch_style", methods)
+        import inspect
+        from main import App
+        from desktop_ui.controls import WidgetFactory
+        from desktop_ui.settings_page import SettingsView
+
+        self.assertTrue(callable(App._switch_style))
+        self.assertTrue(callable(App._build_settings_page))
+        self.assertIs(App._switch_style, WidgetFactory._switch_style)
+        self.assertIs(App._build_settings_page, SettingsView._build_settings_page)
+        settings = inspect.getsource(App._build_settings_page)
+        self.assertIn("_style_dropdown", settings)
+        self.assertIn("self._switch_style(choices[choice])", settings)
 
     def test_theme_does_not_recolour_character(self):
         original = rem_theme.draw_rem(128)

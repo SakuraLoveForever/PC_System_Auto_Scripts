@@ -6,6 +6,8 @@
 
 运行 [PC_System_Auto_Scripts.exe](dist/PC_System_Auto_Scripts.exe)。移动软件时，请一起复制整个 `dist` 目录。首次运行默认关闭自动监控，可在电源页开启。
 
+架构与界面升级的源码不会自动替换已有 `dist` 程序。体验当前工作区版本，请按下方开发命令从源码启动，或使用另行验证的新预览包；不要把旧 EXE 当作新版。
+
 ## 界面预览
 
 **电源**　查看和切换电源方案，按需开启自动监控。
@@ -29,6 +31,23 @@ py -3.12 -m pip install -r requirements.txt
 py -3.12 main.py
 py -3.12 tests/run_tests.py
 py -3.12 build.py
+```
+
+## 架构
+
+- `main.py`：入口、运行时检查与单实例装配；继续支持 `from main import App`。
+- `application.py`：应用状态初始化、主线程结果队列、配置反馈与窗口生命周期。
+- `desktop_ui/`：控件、导航壳及三页视图；只渲染与转发交互，不直接写系统设置。
+- `power_controller.py` / `startup_controller.py`：组织异步读取和用户触发的操作。
+- `app_dialogs.py` / `tray_controller.py`：模态工作流及 Windows 托盘适配。
+- `view_models.py`：无 Tk 的目标 GUID 选项、搜索、来源筛选及中文排序。
+- `config_store.py` / `windows_runtime.py`：便携配置、原子保存、迁移及 Windows DPI/单实例 IPC。
+- `power_manager.py` / `startup_manager.py`：保留原有系统服务与备份语义。
+
+模块边界和扩展规则见 [架构说明](docs/architecture.md)。配置与列表逻辑可以单独测试，不必启动 Tk：
+
+```powershell
+py -3.12 -m unittest tests.test_config tests.test_architecture -v
 ```
 
 常规构建会在复制 EXE 后清除该文件的完整性标签，让应用沿用启动者的完整性级别；保留 `dist` 中的配置、备份与日志。
