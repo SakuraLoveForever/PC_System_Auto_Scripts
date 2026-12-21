@@ -288,6 +288,81 @@ class SchemeCreationTestCase(unittest.TestCase):
 class MonitorThreadTestCase(unittest.TestCase):
     """P1.2: at most one worker, interruptible stop, serialized checks."""
 
+    def test_manual_switch_gets_a_full_interval_before_scheduled_correction(self):
+        monitor = pm.PowerMonitor(interval_seconds=30)
+        monitor.target_guid = HIGH_PERF_GUID
+        active = [HIGH_PERF_GUID]
+        queried = threading.Event()
+
+        def snapshot():
+            queried.set()
+            return pm.PlanSnapshot(plans=[
+                pm.PowerPlan(HIGH_PERF_GUID, "high", active[0] == HIGH_PERF_GUID, True),
+                pm.PowerPlan(BALANCED_GUID, "balanced", active[0] == BALANCED_GUID),
+            ])
+
+        def switch(guid, **kwargs):
+            active[0] = guid
+            return pm.SwitchResult(True, "fake")
+
+        with mock.patch.object(pm, "time", wraps=time) as clock, \
+             mock.patch.object(pm, "get_power_snapshot", side_effect=snapshot) as get, \
+             mock.patch.object(pm, "switch_active_plan", side_effect=switch):
+            clock.monotonic.return_value = 100.0
+            monitor.start()
+            try:
+                self.assertTrue(queried.wait(2))
+                # Acquire the operation lock to await completion of the first check.
+                with monitor._check_lock:
+                    pass
+                clock.monotonic.return_value = 129.0
+                self.assertTrue(monitor.switch_now(BALANCED_GUID).ok)
+                # The old schedule was due at 130, only one second after the click.
+                clock.monotonic.return_value = 130.0
+                queried.clear()
+                with monitor._wake:
+                    monitor._wake.notify()
+                self.assertFalse(queried.wait(0.1), "manual choice was immediately corrected")
+                self.assertEqual(active[0], BALANCED_GUID)
+                # At the new deadline it must still enforce the configured target.
+                clock.monotonic.return_value = 159.0
+                with monitor._wake:
+                    monitor._wake.notify()
+                self.assertTrue(queried.wait(2))
+                with monitor._check_lock:
+                    pass
+                self.assertEqual(active[0], HIGH_PERF_GUID)
+                self.assertEqual(get.call_count, 2)
+            finally:
+                monitor.stop()
+                self.assertTrue(monitor.wait_until_stopped(2))
+
+    def test_failed_manual_switch_keeps_scheduled_deadline(self):
+        monitor = pm.PowerMonitor(interval_seconds=30)
+        with monitor._lock:
+            monitor._enabled = True
+            monitor._next_check_at = 130.0
+        with mock.patch.object(pm, "switch_active_plan",
+                               return_value=pm.SwitchResult(False, error="permission")):
+            self.assertFalse(monitor.switch_now(BALANCED_GUID).ok)
+        self.assertEqual(monitor._next_check_at, 130.0)
+
+    def test_explicit_check_and_target_change_override_manual_grace_period(self):
+        monitor = pm.PowerMonitor(interval_seconds=30)
+        monitor.target_guid = HIGH_PERF_GUID
+        monitor._next_check_at = time.monotonic() + 30
+        snapshot = pm.PlanSnapshot(plans=[
+            pm.PowerPlan(BALANCED_GUID, "balanced", True),
+            pm.PowerPlan(HIGH_PERF_GUID, "high", False, True),
+        ])
+        with mock.patch.object(pm, "get_power_snapshot", return_value=snapshot), \
+             mock.patch.object(pm, "switch_active_plan",
+                               return_value=pm.SwitchResult(True, "fake")) as switch:
+            self.assertEqual(monitor.check_now()["status"], "fixed")
+            switch.assert_called_once()
+        monitor.target_guid = BALANCED_GUID
+        self.assertEqual(monitor._next_check_at, 0.0)
+
     def test_rapid_toggling_keeps_one_worker(self):
         states = []
         monitor = pm.PowerMonitor(interval_seconds=10,

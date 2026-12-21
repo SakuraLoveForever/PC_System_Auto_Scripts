@@ -25,7 +25,7 @@ import winreg
 from dataclasses import dataclass, field
 from typing import Callable, List, Optional, Sequence
 
-log = logging.getLogger(__name__)
+log = logging.getLogger("pc_auto_scripts.power")
 
 
 class _GUID(ctypes.Structure):
@@ -844,6 +844,7 @@ class PowerMonitor:
         self._check_lock = threading.Lock()
         self._thread: Optional[threading.Thread] = None
         self._enabled = False
+        self._next_check_at = 0.0
         self._revision = 0
         self._on_status_change = on_status_change
         self._on_monitor_state_change = on_monitor_state_change
@@ -879,6 +880,8 @@ class PowerMonitor:
                 self._target_guid = target
                 self._revision += 1
                 self._last_status = None
+                self._next_check_at = 0.0
+                self._wake.notify()
 
     @property
     def revision(self) -> int:
@@ -904,6 +907,7 @@ class PowerMonitor:
             if self._enabled:
                 return
             self._enabled = True
+            self._next_check_at = 0.0
             self._revision += 1
             self._last_status = None
             if self._thread is None:
@@ -947,9 +951,21 @@ class PowerMonitor:
                         self._thread = None
                         return
                     revision = self._revision
+                    delay = self._next_check_at - time.monotonic()
+                    if delay > 0:
+                        self._wake.wait(timeout=delay)
+                        continue
                 with self._check_lock:
+                    # A manual switch can finish while this worker waits for
+                    # the operation lock. Recheck its new deadline under lock.
+                    with self._lock:
+                        if revision != self._revision or time.monotonic() < self._next_check_at:
+                            continue
                     try:
-                        self._check_and_fix(revision)
+                        result = self._check_and_fix(revision)
+                        if result and result.get("status") in ("fixed", "fix_failed"):
+                            log.info("power check source=scheduled status=%s target=%s",
+                                     result["status"], result.get("target_guid", ""))
                     except Exception as exc:
                         log.exception("power monitor check failed")
                         with self._lock:
@@ -960,9 +976,10 @@ class PowerMonitor:
                                     "fixed": False,
                                     "message": str(exc),
                                 })
-                with self._wake:
-                    self._wake.wait_for(lambda: revision != self._revision,
-                                        timeout=self._interval)
+                    finally:
+                        with self._lock:
+                            if revision == self._revision:
+                                self._next_check_at = time.monotonic() + self._interval
         finally:
             with self._lock:
                 if self._thread is threading.current_thread():
@@ -997,6 +1014,8 @@ class PowerMonitor:
             result = self._check_and_fix(self.revision)
             if result is None:
                 return {"status": "cancelled", "plan_name": "", "fixed": False}
+            log.info("power check source=manual status=%s target=%s",
+                     result.get("status"), result.get("target_guid", ""))
             return result
         finally:
             self._check_lock.release()
@@ -1007,7 +1026,16 @@ class PowerMonitor:
             return SwitchResult(False, error="busy")
         try:
             revision = self.revision
-            return switch_active_plan(guid, can_activate=lambda: revision == self.revision)
+            result = switch_active_plan(guid, can_activate=lambda: revision == self.revision)
+            with self._wake:
+                if result.ok and revision == self._revision and self._enabled:
+                    # A successful user selection gets one full configured
+                    # interval before scheduled enforcement resumes.
+                    self._next_check_at = time.monotonic() + self._interval
+                    self._wake.notify()
+            log.info("power switch source=manual target=%s ok=%s method=%s error=%s",
+                     guid, result.ok, result.method, result.error)
+            return result
         finally:
             self._check_lock.release()
 

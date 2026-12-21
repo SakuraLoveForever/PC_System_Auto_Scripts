@@ -324,11 +324,16 @@ class DesktopUiTests(unittest.TestCase):
             try:
                 window = self.app.grab_current()
                 if window in owned_windows and window.winfo_viewable():
-                    textboxes = [child for child in window.winfo_children()
+                    descendants = list(window.winfo_children())
+                    for child in descendants:
+                        descendants.extend(child.winfo_children())
+                    textboxes = [child for child in descendants
                                  if isinstance(child, ctk.CTkTextbox)]
-                    buttons = [child for child in window.winfo_children()
-                               if isinstance(child, ctk.CTkButton) and child.cget("text") == "关闭"]
-                    if textboxes and buttons and all(button.winfo_viewable() for button in buttons):
+                    buttons = [child for child in descendants
+                               if isinstance(child, ctk.CTkButton)
+                               and child.cget("text") in ("关闭", "复制命令")]
+                    if (textboxes and {button.cget("text") for button in buttons} == {"关闭", "复制命令"}
+                            and all(button.winfo_viewable() for button in buttons)):
                         for child in textboxes:
                             seen.append((child.get("1.0", "end"), child._textbox.cget("state")))
                         for button in buttons:
@@ -365,9 +370,10 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(len(seen), 1)
         self.assertIn(item.path, seen[0][0])
         self.assertEqual(seen[0][1], "disabled")
-        self.assertEqual(len(button_sizes), 1)
-        self.assertTrue(button_sizes[0][0])
-        self.assertGreaterEqual(button_sizes[0][1], button_sizes[0][2])
+        self.assertEqual(len(button_sizes), 2)
+        for visible, height, minimum in button_sizes:
+            self.assertTrue(visible)
+            self.assertGreaterEqual(height, minimum)
         self.assertEqual(self.fixture.switched, [])
         self.assertEqual(self.fixture.created, [])
         # Closing a transient dialog must not leave dead widgets in theme replay.

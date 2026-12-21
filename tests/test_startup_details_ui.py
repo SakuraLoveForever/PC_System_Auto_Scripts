@@ -1,5 +1,6 @@
 """Exercise the read-only startup details dialog without Windows adapters."""
 from types import SimpleNamespace
+import sys
 import tkinter as tk
 from tkinter import ttk
 import unittest
@@ -9,14 +10,24 @@ import customtkinter as ctk
 from desktop_ui.startup_page import StartupView
 
 
+def setUpModule():
+    if sys.platform == "win32":
+        from tests.isolated_desktop import enter_isolated_desktop
+        enter_isolated_desktop()
+
+
 class DetailsHarness(StartupView):
     def __init__(self, root):
         self.root = root
         self._style = SimpleNamespace(card="#202020", text_primary="#ffffff", border="#424242")
         self.buttons = {}
+        self.clipboard = ["previous clipboard content"]
 
     def _modal(self, *args, **kwargs):
-        return ctk.CTkToplevel(self.root)
+        window = ctk.CTkToplevel(self.root)
+        window.clipboard_clear = self.clipboard.clear
+        window.clipboard_append = self.clipboard.append
+        return window
 
     def _button(self, window, label, command, **kwargs):
         button = self.buttons[label] = ttk.Button(window, text=label, command=command)
@@ -38,7 +49,7 @@ class DetailsHarness(StartupView):
         # Simulate the real button callback without leaving a blocking modal open.
         try:
             self.buttons["复制命令"].invoke()
-            self.copied = self.root.clipboard_get()
+            self.copied = "".join(self.clipboard)
             self.feedback = self.buttons["复制命令"].cget("text")
             self.dialog_stayed_open = bool(window.winfo_exists())
         finally:
